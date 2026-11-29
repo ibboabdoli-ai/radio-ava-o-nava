@@ -1,8 +1,9 @@
 {
   "Afee": {
-    "artwork": true,
-    "image": "https://cdn4.telesco.pe/file/guMbUvdIltR1FczW45TmGnCxMAQMMeCOp56sCOUsWndofAKvp-ymKWaLmQ5KWBkuHBdZ3d6wXiEo85axubDHyqmnmMq0rfzUegfIWbgIkdP00gxb-l6Ok1AqGLUz-G9HUa-IxKiRwLSaWpCLSmK-UtxYFY67slTqMKrQbXZgT85heVd2OxpMHBVz3drVqRbPDcpDY4oil9xuQivdz0r0VmWEBYT94O4-XijdBH72NqqEOM0SOuRkXrXiNZxcnWWtl5aYcHxjfkA_Y2HLXj2hHFk9fyx9jEkDZHGvu_hlqWIJSfw5CexiiNwHgp8JwmN_WxKUcBdG0KNhfJTbrCRR3A.jpg",
-    "source": "https://t.me/afeeremix"
+    "image": "https://cdn4.telesco.pe/file/YYdIH9I83gpRTKAzOReaIZwOu0IdidFliQEjh_Uv8gsslpIvftcJ1Dh8jHUzFoa4ni71PC-9cMtcYE1q4AqmxJV7v7fU6DrxHo7hgSavzh_D6y9bpwuC9Ov3SXINyohcC2lqDwyh3UQtyXIxfcS6xg0WMFRaFnwJPvE3qDakGOeoWz5g-ikNdbhXRH5Okv9f-idmyR1xB8zlPfAmmj5UENwd6-68cA5e0hPcau2PZQZpOLdLwywsKEpG4os9CzBKRyNe2o-0oVvm4G6_F0cS8oPD8uul2g3bYKiKUq44oYahCa4COTMmOMTEu0pWPMn2n0HnOtsJt5sUCYw3cMTZvQ.jpg",
+    "source": "https://t.me/afeeremix",
+    "credit": "صفحهٔ معرفی Afee",
+    "artwork": true
   },
   "Frédéric Chopin": {
     "image": "https://cdn-images.dzcdn.net/images/artist/915349b0a246cd0fac1c16f6963e43bf/250x250-000000-80-0-0.jpg",
@@ -1093,5 +1094,58 @@
     "image": "https://cdn4.telesco.pe/file/FhsEmwlVWxhRxbQiHpEiG3VMFl3bRzXVPjVoCCZGDUuzycfB3F7pQxJCnN6_as5ZBZRhi_DIQcQ9edm_brAdytMwGQ2BkC6_vJqrjIPZzvi536EDcQ5yxYCMAc2Xqm6ADl1ICRxiXaotWtz_QevKvaY6igiM2hZKaQ_HAa05hDTj1GCrkuFlFQEBHpF6hQUCexc4KJlRtsGkLCK622g06JDKAf54-Un2S3DWjCXVY2oGxfg1OMG_G7pzZQsdqpGjTCbHJNvz9pzHZWURkNu7nJfOpjnxMlp3Jgg5T8HkLuE3quNJLfF65Z5LoZFA1dIbYKvWdhFJi193MIcfIj8dOw.jpg",
     "source": "https://t.me/taherghoreyshiofficial",
     "credit": "صفحهٔ معرفی طاهر قریشی"
+  },
+  "بالوغلان قافاروف": {
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/c5/a9/5dc5a985-05b2-3917-9dba-78aad6547fe0/cover.jpg/500x500bb.jpg",
+    "source": "https://music.apple.com/us/album/ruhlar-alemi-single/1839182685",
+    "credit": "کاور انتشار Ruhlar Alemi",
+    "artwork": true
+  },
+  "داوود آغاسی": {
+    "image": "https://www.remixjavan.com/content/uploads/2026/09/Davood-Aghasi-Shila-Shila.jpg",
+    "source": "https://www.remixjavan.com/109863/دانلود-آهنگ-داوود-آغاسی-به-نام-شیلا-شیلا/",
+    "credit": "کاور آهنگ شیلا شیلا",
+    "artwork": true
+  },
+  "دی‌جی علیزو": {
+    "image": "https://www.tehranparty.com/wp-content/uploads/2025/01/Dj-Alizov_avatar.jpg",
+    "source": "https://www.tehranparty.com/artist/dj-alizo/",
+    "credit": "صفحهٔ معرفی دی‌جی علیزو"
+  },
+  "شاهرخ آریا": {
+    "image": "https://media.musicfa.cam/2025/feb/22/Shahrokh%20Arya%20-%20Ejaze.webp",
+    "source": "https://musicfa.cam/songs/shahrokh-arya-ejaze",
+    "credit": "کاور آهنگ اجازه",
+    "artwork": true
+  },
+  "علی سنتوری": {
+    "image": "https://dl.filmdata.ir/filmdata/movie/m260595042337/m260595042337-poster.webp?v=1790703042",
+    "source": "https://filmdata.ir/movie/m260595042337",
+    "credit": "صفحهٔ معرفی علی سنتوری",
+    "artwork": true
+  },
+  "کمیل نصری": {
+    "image": "https://s3.khf.nz/img/mZZmZnnwho4,/mediumthumb",
+    "source": "https://khabarfarsi.com/u/240491942",
+    "credit": "کاور آهنگ مرضیه",
+    "artwork": true
+  },
+  "مهدی تفکری": {
+    "image": "https://chaart.agency/app/uploads/2025/04/Mehdi-Tafakori-Nafas-Cover-1024x1024.jpg",
+    "source": "https://chaart.agency/blog/mehdi-tafakori-nafas-download/",
+    "credit": "کاور ناشر با عکس مهدی تفکری",
+    "artwork": true
+  },
+  "جهان قشقایی": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-cf0b270215d55ce7af.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D8%AC%D9%87%D8%A7%D9%86_%D9%82%D8%B4%D9%82%D8%A7%DB%8C%DB%8C%DB%B1_(cropped).jpg",
+    "credit": "Gm110m",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Zmeex": {
+    "image": "https://s3.ipex.ru/ipex-prod/thumbnails/0d/83/7128fdfa747229ab90aef43f37dd.jpeg",
+    "source": "https://ipex.ru/catalog/music/shadow-69",
+    "credit": "صفحهٔ معرفی Zmeex",
+    "artwork": true
   }
 }
