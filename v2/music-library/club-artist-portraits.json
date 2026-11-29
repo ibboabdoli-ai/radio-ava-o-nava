@@ -10,8 +10,11 @@
     "source": "https://www.deezer.com/artist/8473"
   },
   "Heinrich SCHLUSNUS - Bariton, Sebastian PESCHKO - Piano": {
-    "image": "https://iiif.micr.io/HfQGI/full/^1024,538/0/default.webp",
-    "source": "https://www.rijksmuseum.nl/en/collection/object/Portret-van-de-bariton-Heinrich-Schlusnus-als-Rigoletto-in-de-opera-Rigoletto--9bbc27e37eafc485ce2d5fa2451079d6"
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-dfa2481bdc44ff4218.jpg",
+    "source": "https://archive.org/details/schlusnus-fruhlingsfahrt",
+    "credit": "تصویر صفحهٔ ضبط Frühlingsfahrt در آرشیو اصلی",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "artwork": true
   },
   "HoliznaCC0": {
     "image": "https://freemusicarchive.org/image/?file=image%2FkKZ8JbB01ExxQFeb92STpyoUT13K7VZ6qUQgQNR7.jpeg&width=290&height=290&type=artist",
@@ -1146,6 +1149,12 @@
     "image": "https://s3.ipex.ru/ipex-prod/thumbnails/0d/83/7128fdfa747229ab90aef43f37dd.jpeg",
     "source": "https://ipex.ru/catalog/music/shadow-69",
     "credit": "صفحهٔ معرفی Zmeex",
+    "artwork": true
+  },
+  "Samsara & MetaBoy": {
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/77/b8/e0/77b8e084-ce50-3a2f-bfaa-56459ab9f4d8/artwork.jpg/500x500bb.jpg",
+    "source": "https://music.apple.com/mu/album/tiki-taka-single/1870838229",
+    "credit": "کاور انتشار مشترک Tiki Taka",
     "artwork": true
   }
 }
