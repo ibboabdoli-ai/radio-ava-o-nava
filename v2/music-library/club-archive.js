@@ -561,7 +561,11 @@ document.addEventListener('click',event=>{
   setView({restoreQuery:true});
   window.scrollTo(0,0);
 });
-addEventListener('popstate',()=>setView({restoreQuery:true}));
+function restoreArchiveRoute(){
+  if(/^\/v2\/music-library(?:\/index\.html|\/)?$/u.test(location.pathname))setView({restoreQuery:true});
+}
+addEventListener('popstate',restoreArchiveRoute);
+addEventListener('ava-radio-route',restoreArchiveRoute);
 addEventListener('storage',event=>{
   if(event.key!==favoritesKey&&event.key!==historyKey&&event.key!==null)return;
   if(event.key!==historyKey)favoriteIds=new Set(readTrackIds(favoritesKey));

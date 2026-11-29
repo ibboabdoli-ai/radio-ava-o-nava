@@ -53,7 +53,7 @@ audio.addEventListener('play', () => {
   setQueueMediaSession(audio, {
     title: selected.title,
     artist: 'رادیو آوا و نوا',
-    artwork: [{ src: new URL(selected.image, location.href).href }],
+    artwork: [{ src: new URL(selected.image, document.baseURI).href }],
   }, {
     previous: index > 0 ? () => playRecordingByOffset(-1) : null,
     next: index >= 0 && index + 1 < recordings.length ? () => playRecordingByOffset(1) : null,
@@ -118,6 +118,7 @@ function renderArchive() {
   if (!groups.size) notice(parent, 'برنامه‌ای پیدا نشد.');
 }
 function showTab() {
+  if (!/^\/v2(?:\/index\.html|\/)?$/u.test(location.pathname)) return;
   const hash = location.hash.slice(1);
   const menuTargets = { schedule: 'schedule', community: 'more', more: 'more', install: 'install', competition: 'competition', 'song-request': 'song-request', about: 'about' };
   const detail = Object.hasOwn(menuTargets, hash) && byId(menuTargets[hash]);
@@ -142,6 +143,7 @@ function showTab() {
   } else window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', showTab);
+window.addEventListener('ava-radio-route', showTab);
 showTab();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
