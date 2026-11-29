@@ -102,9 +102,9 @@
     "source": "https://commons.wikimedia.org/wiki/File:Delkesh.jpg"
   },
   "رادیو آوا و نوا": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-radio-ava-o-nava.jpg",
     "artwork": true,
-    "image": "../../radio-neon-logo.webp",
-    "source": "https://radio.ibboabdoli.com/v2/"
+    "credit": "تصویر اختصاصی آرشیو رادیو آوا و نوا"
   },
   "راغب علامه": {
     "image": "https://cdn-images.dzcdn.net/images/artist/89f57e49eb91980df54fdfe67b1f5c5e/250x250-000000-80-0-0.jpg",
@@ -935,5 +935,82 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Babak_Jahanbakhsh.jpg"
     }
-  ]
+  ],
+  "تورج شعبانخانی": {
+    "image": "https://gdb.rferl.org/8f4e8946-7bc6-49be-bcb3-8db33103b90e_w1200_h630.jpg",
+    "source": "https://www.radiofarda.com/a/touraj_shabankhani_musician_dies/30316312.html",
+    "credit": "صفحهٔ معرفی تورج شعبانخانی"
+  },
+  "CINDY SHEEHAN": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-6b9791ad66a9e12b13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cindy_Sheehan_headshot.jpg",
+    "credit": "dbking",
+    "license": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "سید جلال الدین محمدیان": {
+    "image": "https://wikijoo.ir/images/c/cd/2042150775.jpg",
+    "source": "https://wikijoo.ir/index.php/سید_جلال_محمدیان",
+    "credit": "صفحهٔ معرفی سید جلال الدین محمدیان"
+  },
+  "شهاب تیام": {
+    "image": "https://i.scdn.co/image/ab6761610000e5eb155c5444cc38cf0622dffde6",
+    "source": "https://open.spotify.com/artist/1bVetRIib0DC0OuFKkrB17",
+    "credit": "پروفایل هنرمند در اسپاتیفای"
+  },
+  "شهرام کاشانی": {
+    "image": "https://farsichart.com/media/artists/shahrum-kashani.webp",
+    "source": "https://farsichart.com/artists/shahrum-kashani",
+    "credit": "صفحهٔ معرفی هنرمند در فارسی‌چارت"
+  },
+  "کامران مولایی": {
+    "image": "https://sonalos.com/storage/images/variants/300/artists/kamran-molaei-sonalos.jpg.webp?v=1789067493",
+    "source": "https://sonalos.com/artists/kamran-molaei?sl=97uutg3&tracks=2",
+    "credit": "صفحهٔ معرفی کامران مولایی"
+  },
+  "گروه پالت": {
+    "image": "https://i.scdn.co/image/ab6761610000e5eb30892512f9b0916780e4ef5f",
+    "source": "https://open.spotify.com/artist/0In2x96q97ZDsP2KALpdVf",
+    "credit": "پروفایل هنرمند در اسپاتیفای"
+  },
+  "مهدی دارابی": {
+    "image": "https://farsichart.com/media/artists/hoorosh-band.webp",
+    "source": "https://farsichart.com/artists/mehdi-darabi",
+    "credit": "صفحهٔ معرفی هنرمند در فارسی‌چارت"
+  },
+  "نیما مسیحا": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-18222b5dbbfbb36234.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nima_Masiha_02.jpg",
+    "credit": "Hamed Malekpour",
+    "license": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Alishmas": {
+    "image": "https://farsichart.com/media/artists/alishmas.webp",
+    "source": "https://farsichart.com/artists/alishmas",
+    "credit": "صفحهٔ معرفی هنرمند در فارسی‌چارت"
+  },
+  "هوش مصنوعی": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-ai-music.jpg",
+    "artwork": true,
+    "credit": "تصویر اختصاصی آرشیو رادیو آوا و نوا"
+  },
+  "ترکی": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-turkish-music.jpg",
+    "artwork": true,
+    "credit": "تصویر اختصاصی آرشیو رادیو آوا و نوا"
+  },
+  "عربی": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-arabic-music.jpg",
+    "artwork": true,
+    "credit": "تصویر اختصاصی آرشیو رادیو آوا و نوا"
+  },
+  "VOA Farsi": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-persian-broadcast.jpg",
+    "artwork": true,
+    "credit": "تصویر اختصاصی آرشیو رادیو آوا و نوا"
+  },
+  "کنفدراسیون جهانی محصلین و دانشجویان ایرانی-اتحادیه ملی Confederation of Iranian Students": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-iranian-student-archive.jpg",
+    "artwork": true,
+    "credit": "تصویر اختصاصی آرشیو رادیو آوا و نوا"
+  }
 }
