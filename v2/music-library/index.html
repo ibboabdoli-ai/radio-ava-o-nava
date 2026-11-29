@@ -7,18 +7,24 @@
 <meta name="description" content="جست‌وجو و پخش آهنگ‌های آرشیو، آلبوم‌ها و صفحهٔ خواننده‌ها در رادیو آوا و نوا.">
 <title>آرشیو آهنگ‌ها | رادیو آوا و نوا</title>
 <link rel="icon" href="../../radio-neon-logo.webp">
-<link rel="stylesheet" href="./club-archive.css?v=10">
+<link rel="stylesheet" href="./club-archive.css?v=11">
 <link rel="stylesheet" href="../radio-navigation.css?v=2">
 <script src="../radio-account-menu.js" defer></script>
 <script src="../media-commands.js?v=4" defer></script>
-<script src="./club-archive.js?v=15" type="module"></script>
+<script src="./club-archive.js?v=16" type="module"></script>
 </head>
 <body>
 <header class="page-head radio-account-header">
   <details class="radio-user-menu" id="radio-user-menu"><summary aria-label="حساب من"><span class="radio-user-avatar"><img id="radio-user-photo" alt="" referrerpolicy="no-referrer" hidden><svg class="radio-user-default" aria-hidden="true"><use href="../radio-navigation.svg#account"/></svg><span class="radio-user-initial" hidden></span></span><span class="radio-user-caption">حساب من</span></summary><div class="radio-user-panel"><div class="radio-user-identity"><span class="radio-user-panel-avatar"><img id="radio-panel-photo" alt="" referrerpolicy="no-referrer" hidden><svg class="radio-user-default" aria-hidden="true"><use href="../radio-navigation.svg#account"/></svg><span class="radio-user-initial" hidden></span></span><span><strong id="radio-user-name">حساب من</strong><small id="radio-user-subtitle">در حال بررسی حساب…</small></span></div><nav id="radio-user-links" aria-label="گزینه‌های حساب" hidden><a href="https://bashgah.ibboabdoli.com/v2/club-profile">پروفایل من</a><a href="https://bashgah.ibboabdoli.com/v2/radio-club#account">تنظیمات حساب</a><a href="../#install">نصب اپ</a><button id="radio-user-logout" type="button">خروج از حساب</button></nav><a class="radio-user-login" id="radio-user-login" href="https://bashgah.ibboabdoli.com/v2/club-login" hidden>ورود به حساب</a><p id="radio-user-error" role="status" hidden></p></div></details>
-  <div class="radio-header-actions"><a class="library-artists" id="library-artists" href="./?view=artists">خواننده‌ها</a></div>
+  <div class="radio-header-actions"><a class="library-personal" id="library-personal" href="./?view=personal">موسیقی من</a></div>
 </header>
 <main id="main-content">
+  <nav class="archive-tabs" id="archive-tabs" aria-label="بخش‌های آرشیو">
+    <a href="./?view=search&amp;all=1" data-archive-view="tracks">آهنگ‌ها</a>
+    <a href="./?view=artists" data-archive-view="artists">خواننده‌ها</a>
+    <a href="./?view=albums" data-archive-view="albums">آلبوم‌ها</a>
+    <a href="./?view=playlists" data-archive-view="playlists">پلی‌لیست‌ها</a>
+  </nav>
   <section class="archive-head" id="archive-head" aria-labelledby="archive-title">
     <div class="hero-copy">
       <div id="hero-portrait" class="hero-portrait" hidden></div>
@@ -72,7 +78,14 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg>
         </button>
       </div>
-      <a class="button radio-save-track" id="save-track" href="https://bashgah.ibboabdoli.com/v2/music-library/account" target="_blank" rel="noopener" hidden>افزودن به پلی‌لیست</a>
+      <div class="queue-modes" role="group" aria-label="ترتیب پخش">
+        <button id="shuffle" type="button" aria-pressed="false">پخش تصادفی</button>
+        <button id="repeat" type="button" aria-label="تغییر حالت تکرار، خاموش">تکرار خاموش</button>
+      </div>
+      <div class="player-library-actions">
+        <button id="player-favorite" class="player-favorite" type="button" aria-pressed="false">علاقه‌مندی</button>
+        <a class="button radio-save-track" id="save-track" href="https://bashgah.ibboabdoli.com/v2/music-library/account" target="_blank" rel="noopener" hidden>افزودن به پلی‌لیست</a>
+      </div>
       <p id="player-status" role="status" hidden></p>
       <details class="upcoming" id="upcoming" hidden>
         <summary>آهنگ‌های بعدی</summary>
@@ -85,9 +98,10 @@
 <footer class="radio-footer">
   <div class="mini-player" id="mini-player" hidden>
     <button id="open-player" aria-controls="player" aria-haspopup="dialog" type="button">
-      <span class="ui-icon icon-discover" aria-hidden="true"></span>
+      <span id="mini-art" class="mini-art" aria-hidden="true"></span>
       <span><strong id="mini-title"></strong><small id="mini-artist"></small></span>
     </button>
+    <button id="mini-favorite" type="button" aria-label="ذخیره در علاقه‌مندی‌ها" aria-pressed="false">♡</button>
     <button id="mini-toggle" type="button" aria-label="توقف موقت پخش">Ⅱ</button>
   </div>
   <nav class="radio-nav" aria-label="بخش‌های رادیو">

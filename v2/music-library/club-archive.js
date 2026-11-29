@@ -1,3 +1,5 @@
+import { adjacentIndex, reorderUpcoming, shuffleEntries } from './archive-queue.js?v=1';
+
 const get=id=>document.getElementById(id);
 const query=get('query'),results=get('results'),status=get('catalog-status');
 const player=get('player'),audio=get('audio'),previous=get('previous'),next=get('next');
@@ -6,6 +8,7 @@ const mini=get('mini-player'),miniToggle=get('mini-toggle'),playerStatus=get('pl
 const archivePath='/v2/music-library/';
 const libraryApi='https://api-radio.ibboabdoli.com';
 const historyKey='ava-nava.archive.recent.v1';
+const favoritesKey='ava-nava.archive.favorites.v1';
 const unknown='بدون سبک';
 const count=new Intl.NumberFormat('fa-IR');
 const collator=new Intl.Collator('fa',{sensitivity:'base',numeric:true});
@@ -16,6 +19,8 @@ const artistAliases=new Map(Object.entries({
   'Sami Beigi':'سامی بیگی',
   'حامد نیک پی':'حامد نیک‌پی',
   'Hamed Nikpay':'حامد نیک‌پی',
+  'Arman Garshasbi':'آرمان گرشاسبی',
+  'Donya Dadrasan':'دنیا دادرسان',
 }).map(([alias,name])=>[normalize(alias),name]));
 const genreArtwork=new Map([
   ['تلفیقی','fusion'],['پاپ سنتی','fusion'],['بی کلام','instrumental'],['پاپ','pop'],['سنتی','traditional'],
@@ -32,6 +37,9 @@ const recentOrder=(a,b)=>(b.addedAt??0)-(a.addedAt??0)||collator.compare(a.title
 const playedOrder=(a,b)=>(b.lastPlayedAt||'').localeCompare(a.lastPlayedAt||'')||recentOrder(a,b);
 const styles=new Map(),artists=new Map(),allAlbums=[],byId=new Map();
 let tracks=[],view={},loaded=false,playQueue=[],playIndex=-1,queueName='';
+let originalQueue=[],shuffleEnabled=false,repeatMode='off';
+let favoriteIds=new Set(readTrackIds(favoritesKey));
+const repeatLabels={off:'خاموش',all:'همهٔ فهرست',one:'یک آهنگ'};
 const genreOf=track=>track.genre?.trim()||unknown;
 const artistName=name=>artistAliases.get(normalize(name))||name?.trim()||'';
 const artistOf=track=>artistName(track.artist)||'هنرمند نامشخص';
@@ -122,12 +130,14 @@ function setPhotoCredit(artist){
     if(photo.license)credit.append(document.createTextNode(' · '),link('مجوز عکس',photo.license));
   }
 }
-function latestPlayed(){
+function readTrackIds(key){
   try{
-    const entries=JSON.parse(localStorage.getItem(historyKey)||'[]');
-    return Array.isArray(entries)?entries.map(id=>byId.get(id)).filter(Boolean).slice(0,8):[];
+    const entries=JSON.parse(localStorage.getItem(key)||'[]');
+    return Array.isArray(entries)?entries.filter(id=>typeof id==='string'):[];
   }catch{return [];}
 }
+const latestPlayed=()=>readTrackIds(historyKey).map(id=>byId.get(id)).filter(Boolean).slice(0,8);
+const favoriteTracks=()=>[...favoriteIds].map(id=>byId.get(id)).filter(Boolean);
 function rememberPlayback(track){
   if(!track)return;
   try{
@@ -152,21 +162,62 @@ function syncPlayer(){
   for(const button of results.querySelectorAll('[data-track]')){
     button.setAttribute('aria-pressed',String(button.dataset.track===current?.id));
   }
-  previous.disabled=playIndex<=0;
-  next.disabled=playIndex<0 || playIndex===playQueue.length-1;
+  previous.disabled=adjacentIndex(playIndex,playQueue.length,-1,repeatMode)<0;
+  next.disabled=adjacentIndex(playIndex,playQueue.length,1,repeatMode)<0;
   miniToggle.textContent=audio.paused?'▶':'Ⅱ';
   miniToggle.setAttribute('aria-label',audio.paused?'ادامهٔ پخش':'توقف موقت پخش');
   playerToggle.setAttribute('aria-label',miniToggle.getAttribute('aria-label'));
   playerToggle.querySelector('[data-play-icon]').toggleAttribute('hidden',!audio.paused);
   playerToggle.querySelector('[data-pause-icon]').toggleAttribute('hidden',audio.paused);
+  get('shuffle').setAttribute('aria-pressed',String(shuffleEnabled));
+  get('repeat').textContent='تکرار '+repeatLabels[repeatMode];
+  get('repeat').setAttribute('aria-label','تغییر حالت تکرار، '+repeatLabels[repeatMode]);
+  get('repeat').classList.toggle('mode-active',repeatMode!=='off');
+  syncFavorite();
 }
-function play(name,queue,track){
+function syncFavorite(){
+  const track=playQueue[playIndex];
+  const selected=Boolean(track&&favoriteIds.has(track.id));
+  const label=selected?'حذف از علاقه‌مندی‌ها':'ذخیره در علاقه‌مندی‌ها';
+  for(const button of [get('player-favorite'),get('mini-favorite')]){
+    button.disabled=!track;
+    button.setAttribute('aria-pressed',String(selected));
+    button.setAttribute('aria-label',label);
+  }
+  get('player-favorite').textContent=selected?'♥ علاقه‌مندی':'♡ علاقه‌مندی';
+  get('mini-favorite').textContent=selected?'♥':'♡';
+}
+function toggleFavorite(){
+  const track=playQueue[playIndex];
+  if(!track)return;
+  if(!favoriteIds.delete(track.id))favoriteIds=new Set([track.id,...favoriteIds]);
+  try{localStorage.setItem(favoritesKey,JSON.stringify([...favoriteIds]));}catch{}
+  if(view.page==='personal')render();
+  else syncFavorite();
+}
+function play(name,queue,track,shuffle=shuffleEnabled){
   const index=track?queue.indexOf(track):0;
   if(index<0||!queue.length)return;
   queueName=name;
-  playQueue=queue;
-  startTrack(index);
+  originalQueue=queue;
+  shuffleEnabled=shuffle;
+  playQueue=shuffle?(track?[track,...shuffleEntries(queue.filter(item=>item!==track))]:shuffleEntries(queue)):queue;
+  startTrack(shuffle?0:index);
   if(!player.open)player.showModal();
+}
+function mediaArtwork(track){
+  return radioTrackArtwork(track,photosOf(track.artist).find(photo=>!photo.artwork)?.image);
+}
+function paintTrackArt(element,base,track,artwork=mediaArtwork(track),loading='lazy'){
+  element.className=base+' has-art art-'+trackArt(track);
+  element.replaceChildren();
+  const picture=artwork[0];
+  if(picture&&picture.src!==radioFallbackArtwork.src){
+    const img=photoImage({image:picture.src});
+    img.loading=loading;
+    img.addEventListener('error',()=>img.remove(),{once:true});
+    element.append(img);
+  }
 }
 function trackButton(track,playSelected,byline=artistOf(track)){
   const button=node('button','','track');
@@ -177,13 +228,9 @@ function trackButton(track,playSelected,byline=artistOf(track)){
   details.append(node('strong',track.title),node('small',byline,'track-artist'));
   const symbol=node('span','▶','track-icon');
   symbol.setAttribute('aria-hidden','true');
-  const artwork=art(trackArt(track),'track-art');
-  const photo=photosOf(track.artist).find(photo=>!photo.artwork);
-  if(photo){
-    const img=photoImage(photo);
-    img.addEventListener('error',()=>img.remove(),{once:true});
-    artwork.append(img);
-  }
+  const artwork=node('span');
+  artwork.setAttribute('aria-hidden','true');
+  paintTrackArt(artwork,'track-art',track);
   button.append(artwork,details,symbol);
   button.addEventListener('click',()=>playSelected(track));
   return button;
@@ -194,8 +241,17 @@ function trackGroup(title,shown,queue=shown,byline){
   const playAll=node('button','▶  پخش فهرست','button');
   playAll.type='button';
   playAll.setAttribute('aria-label','پخش فهرست '+title);
-  playAll.addEventListener('click',()=>play(title,queue));
-  heading.append(node('h2',title),node('small',numberOf(shown.length,'قطعه')),playAll);
+  playAll.addEventListener('click',()=>play(title,queue,undefined,false));
+  const actions=node('div','','track-group-actions');
+  actions.append(playAll);
+  if(queue.length>1){
+    const shuffle=node('button','تصادفی','button');
+    shuffle.type='button';
+    shuffle.setAttribute('aria-label','پخش تصادفی '+title);
+    shuffle.addEventListener('click',()=>play(title,queue,undefined,true));
+    actions.append(shuffle);
+  }
+  heading.append(node('h2',title),node('small',numberOf(shown.length,'قطعه')),actions);
   group.append(heading,listOf(shown.map(track=>trackButton(track,item=>play(title,queue,item),byline?.(track))), 'track-list'));
   return group;
 }
@@ -240,9 +296,6 @@ function albumCards(items){
 }
 function renderDiscover(){
   const sections=[];
-  const recent=latestPlayed();
-  if(recent.length)sections.push(section('آخرین پخش‌ها در این مرورگر',
-    listOf(recent.map(track=>trackButton(track,item=>play('آخرین پخش‌ها',recent,item))),'track-grid')));
   const latest=tracks.filter(track=>artistOf(track)!=='هنرمند نامشخص'&&genreOf(track)!=='آزمایشی').slice(0,6);
   if(latest.length)sections.push(section('تازه‌های آرشیو',
     listOf(latest.map(track=>trackButton(track,item=>play('تازه‌های آرشیو',latest,item))),'track-grid'),
@@ -257,6 +310,17 @@ function renderDiscover(){
   sections.push(...categorySections());
   if(!sections.length)status.textContent='آرشیو هنوز آهنگی ندارد.';
   return sections;
+}
+function renderPersonal(){
+  const favorites=favoriteTracks(),recent=latestPlayed();
+  const collections=node('div','','personal-collections');
+  collections.append(link('پلی‌لیست‌های من','https://bashgah.ibboabdoli.com/v2/music-library/account','button'),
+    node('p','علاقه‌مندی‌ها و آخرین پخش‌ها در همین مرورگر ذخیره می‌شوند.','subtle'));
+  return [
+    collections,
+    favorites.length?trackGroup('علاقه‌مندی‌ها',favorites):section('علاقه‌مندی‌ها',node('p','برای ذخیرهٔ آهنگ، قلب کنار پلیر را بزن.','subtle')),
+    recent.length?trackGroup('آخرین پخش‌ها',recent):section('آخرین پخش‌ها',node('p','آهنگ‌هایی که پخش می‌کنی اینجا می‌آیند.','subtle')),
+  ];
 }
 function renderArtist(terms){
   const artist=artists.get(view.artist);
@@ -323,6 +387,8 @@ function render(){
     content=displayed.length?[albumCards(displayed)]:[];
     if(!content.length)status.textContent='آلبومی پیدا نشد.';
   }else if(view.page==='search')content=renderSearch(terms);
+  else if(view.page==='playlists')content=categorySections();
+  else if(view.page==='personal')content=renderPersonal();
   else content=renderDiscover();
   results.replaceChildren(...content);
   get('credits').hidden=Boolean(view.artist)||!results.querySelector('.avatar img,.track-art img,.album-card img');
@@ -332,13 +398,13 @@ function setView({restoreQuery=false}={}){
   const params=new URLSearchParams(location.search);
   const artist=artistKey(params.get('artist'));
   const requested=params.get('view');
-  const page=artist?'artists':['artists','albums','search'].includes(requested)?requested:'discover';
+  const page=artist?'artists':['artists','albums','search','playlists','personal'].includes(requested)?requested:'discover';
   view={page,artist,tab:params.get('tab'),album:normalize(params.get('album')),genre:params.get('genre'),mood:params.get('mood'),all:params.get('all')==='1'};
   if(restoreQuery)query.value=(params.get('q')||'').slice(0,100);
   const details=artists.get(artist);
   const title=artist?(details?.name||'خواننده'):
     page==='search'?(view.genre||moodLists.get(view.mood)?.title||(view.all?'همهٔ آهنگ‌ها':'جست‌وجو')):
-      page==='artists'?'خواننده‌ها':page==='albums'?'آلبوم‌ها':'آرشیو آهنگ‌ها';
+      ({artists:'خواننده‌ها',albums:'آلبوم‌ها',playlists:'پلی‌لیست‌های رادیو',personal:'موسیقی من'})[page]||'آرشیو آهنگ‌ها';
   const desc=artist&&details?numberOf(details.songs.length,'قطعه')+' · '+numberOf(details.albums.length,'آلبوم'):
     page==='discover'?'آهنگ‌ها، خواننده‌ها و آلبوم‌های آوا و نوا':
       view.mood&&page==='search'?'گزیده‌ای از آرشیو آوا و نوا':'';
@@ -347,7 +413,7 @@ function setView({restoreQuery=false}={}){
   get('archive-description').textContent=desc;
   get('archive-description').hidden=!desc;
   get('archive-head').dataset.view=page;
-  get('search-bar').hidden=page==='discover';
+  get('search-bar').hidden=['discover','playlists','personal'].includes(page);
   get('hero-portrait').hidden=!details;
   get('hero-portrait').replaceChildren(...(details?[portrait(details)]:[]));
   setPhotoCredit(details);
@@ -357,9 +423,16 @@ function setView({restoreQuery=false}={}){
     if(tab.dataset.page===activeSection)tab.setAttribute('aria-current','page');
     else tab.removeAttribute('aria-current');
   }
-  const artistsLink=get('library-artists');
-  if(page==='artists'&&!artist)artistsLink.setAttribute('aria-current','page');
-  else artistsLink.removeAttribute('aria-current');
+  const archiveTabs=get('archive-tabs');
+  archiveTabs.hidden=Boolean(artist)||page==='personal'||activeSection==='search';
+  const activeArchiveTab=page==='search'?(view.genre||view.mood?'playlists':view.all?'tracks':''):page;
+  for(const tab of archiveTabs.querySelectorAll('[data-archive-view]')){
+    if(tab.dataset.archiveView===activeArchiveTab)tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+  }
+  const personalLink=get('library-personal');
+  if(page==='personal')personalLink.setAttribute('aria-current','page');
+  else personalLink.removeAttribute('aria-current');
   const songsTab=get('songs-link'),albumsTab=get('albums-link');
   get('artist-nav').hidden=!details;
   if(details){
@@ -376,6 +449,29 @@ function setPlayerStatus(message){
   playerStatus.textContent=message;
   playerStatus.hidden=!message;
 }
+function syncQueue(){
+  if(playIndex<0)return;
+  get('queue-progress').textContent=queueName+' · '+count.format(playIndex+1)+' از '+count.format(playQueue.length);
+  const remaining=playQueue.slice(playIndex+1);
+  get('upcoming').hidden=!remaining.length;
+  const list=get('upcoming-tracks');
+  list.start=playIndex+2;
+  list.replaceChildren(...remaining.map(item=>node('li',item.title+' — '+artistOf(item))));
+}
+function syncMediaSession(track=playQueue[playIndex],artwork=track?mediaArtwork(track):[]){
+  if(!track)return;
+  setQueueMediaSession(audio,{
+    title:track.title,artist:artistOf(track),album:track.album||queueName,artwork,
+  },{
+    previous:adjacentIndex(playIndex,playQueue.length,-1,repeatMode)>=0?()=>stepQueue(-1):null,
+    next:adjacentIndex(playIndex,playQueue.length,1,repeatMode)>=0?()=>stepQueue(1):null,
+  });
+}
+function stepQueue(direction){
+  const index=adjacentIndex(playIndex,playQueue.length,direction,repeatMode);
+  if(index>=0)startTrack(index);
+  return index>=0;
+}
 function startTrack(index){
   const track=playQueue[index];
   if(!track)return;
@@ -388,43 +484,42 @@ function startTrack(index){
   save.href=accountUrl.href;
   save.hidden=false;
   get('mini-artist').textContent=get('now-artist').textContent=artistOf(track);
-  const cover=get('player-art');
-  cover.className='player-art has-art art-'+trackArt(track);
-  cover.replaceChildren();
-  const photo=photosOf(artistOf(track))[0];
-  if(photo){
-    const portraitImage=photoImage(photo);
-    portraitImage.loading='eager';
-    portraitImage.addEventListener('error',()=>portraitImage.remove(),{once:true});
-    cover.append(portraitImage);
-  }
-  get('queue-progress').textContent=queueName+' · '+count.format(index+1)+' از '+count.format(playQueue.length);
-  const remaining=playQueue.slice(index+1);
-  get('upcoming').hidden=!remaining.length;
-  const list=get('upcoming-tracks');
-  list.start=index+2;
-  list.replaceChildren(...remaining.map(item=>node('li',item.title+' — '+artistOf(item))));
+  const artwork=mediaArtwork(track);
+  paintTrackArt(get('player-art'),'player-art',track,artwork,'eager');
+  paintTrackArt(get('mini-art'),'mini-art',track,artwork,'eager');
+  syncQueue();
   setPlayerStatus('');
   audio.src=libraryApi+'/api/library/audio/'+encodeURIComponent(track.id);
-  setQueueMediaSession(audio,{
-    title:track.title,artist:artistOf(track),album:track.album||queueName,
-    artwork:radioTrackArtwork(track,photo?.image),
-  },{
-    previous:playIndex>0?()=>startTrack(playIndex-1):null,
-    next:playIndex+1<playQueue.length?()=>startTrack(playIndex+1):null,
-  });
+  syncMediaSession(track,artwork);
   void audio.play().catch(error=>{
     if(playQueue[playIndex]===track&&error.name!=='AbortError')setPlayerStatus('پخش باز نشد. دوباره تلاش کن.');
   });
   syncPlayer();
 }
-previous.addEventListener('click',()=>startTrack(playIndex-1));
-next.addEventListener('click',()=>startTrack(playIndex+1));
+previous.addEventListener('click',()=>stepQueue(-1));
+next.addEventListener('click',()=>stepQueue(1));
+get('shuffle').addEventListener('click',()=>{
+  shuffleEnabled=!shuffleEnabled;
+  playQueue=reorderUpcoming(playQueue,playIndex,originalQueue,shuffleEnabled);
+  syncQueue();
+  syncMediaSession();
+  syncPlayer();
+});
+get('repeat').addEventListener('click',()=>{
+  repeatMode=repeatMode==='off'?'all':repeatMode==='all'?'one':'off';
+  syncMediaSession();
+  syncPlayer();
+});
+get('player-favorite').addEventListener('click',toggleFavorite);
+get('mini-favorite').addEventListener('click',toggleFavorite);
 get('open-player').addEventListener('click',()=>{if(!player.open)player.showModal();});
 get('close-player').addEventListener('click',()=>player.close());
-player.addEventListener('close',()=>{if(view.page==='discover')render();});
+player.addEventListener('close',()=>{if(view.page==='personal')render();});
+function resumePlayback(){
+  void audio.play().catch(()=>{setPlayerStatus('پخش باز نشد. دوباره تلاش کن.');if(!player.open)player.showModal();});
+}
 function togglePlayback(){
-  if(audio.paused)void audio.play().catch(()=>{setPlayerStatus('پخش باز نشد. دوباره تلاش کن.');if(!player.open)player.showModal();});
+  if(audio.paused)resumePlayback();
   else audio.pause();
 }
 miniToggle.addEventListener('click',togglePlayback);
@@ -435,8 +530,10 @@ seek.addEventListener('input',()=>{
 });
 for(const event of ['loadedmetadata','durationchange','timeupdate','emptied'])audio.addEventListener(event,syncTimeline);
 audio.addEventListener('ended',()=>{
-  if(playIndex+1<playQueue.length)startTrack(playIndex+1);
-  else setPlayerStatus('پایان فهرست پخش');
+  if(repeatMode==='one'||(repeatMode==='all'&&playQueue.length===1)){
+    audio.currentTime=0;
+    resumePlayback();
+  }else if(!stepQueue(1))setPlayerStatus('پایان فهرست پخش');
   syncPlayer();
 });
 audio.addEventListener('playing',()=>{
@@ -465,6 +562,12 @@ document.addEventListener('click',event=>{
   window.scrollTo(0,0);
 });
 addEventListener('popstate',()=>setView({restoreQuery:true}));
+addEventListener('storage',event=>{
+  if(event.key!==favoritesKey&&event.key!==historyKey&&event.key!==null)return;
+  if(event.key!==historyKey)favoriteIds=new Set(readTrackIds(favoritesKey));
+  if(view.page==='personal')render();
+  else syncFavorite();
+});
 
 async function load(){
   const imageData=fetch('./club-artist-portraits.json').then(response=>response.ok?response.json():{}).catch(()=>({}));
