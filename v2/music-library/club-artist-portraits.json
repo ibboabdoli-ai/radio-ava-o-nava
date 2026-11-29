@@ -13,9 +13,10 @@
     "source": "https://www.rijksmuseum.nl/en/collection/object/Portret-van-de-bariton-Heinrich-Schlusnus-als-Rigoletto-in-de-opera-Rigoletto--9bbc27e37eafc485ce2d5fa2451079d6"
   },
   "HoliznaCC0": {
-    "artwork": true,
-    "image": "https://freemusicarchive.org/image/?file=album_image%2F8fbwBtv07nezpm8y3hvW1RhligQSCsNyzKZePS7l.png&width=290&height=290&type=album",
-    "source": "https://freemusicarchive.org/music/holiznacc0/winter-lofi/2-hour-delay-1/"
+    "image": "https://freemusicarchive.org/image/?file=image%2FkKZ8JbB01ExxQFeb92STpyoUT13K7VZ6qUQgQNR7.jpeg&width=290&height=290&type=artist",
+    "source": "https://freemusicarchive.org/music/holiznacc0/discography",
+    "credit": "صفحهٔ معرفی HoliznaCC0",
+    "artwork": true
   },
   "Kevin MacLeod": {
     "image": "https://cdn-images.dzcdn.net/images/artist/3622be1b4bc3c1489f8ab4f81ecf66f5/250x250-000000-80-0-0.jpg",
@@ -1012,5 +1013,40 @@
     "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nov29-iranian-student-archive.jpg",
     "artwork": true,
     "credit": "تصویر اختصاصی آرشیو رادیو آوا و نوا"
+  },
+  "ناصر عبداللهی": {
+    "image": "https://www.appahangx.com/cdn/artists-avatar/1403/06/5501172480202482221724802024609317248020246285.webp",
+    "source": "https://www.appahangx.com/artist/naser_abdollahi",
+    "credit": "صفحهٔ معرفی ناصر عبداللهی"
+  },
+  "امین رستمی": {
+    "image": "https://sonalos.com/storage/images/variants/300/artists/amin-rostami-sonalos.jpg.webp?v=1789067494",
+    "source": "https://sonalos.com/artists/amin-rostami",
+    "credit": "صفحهٔ معرفی امین رستمی"
+  },
+  "امین و امید": {
+    "image": "https://yt3.googleusercontent.com/NVKmbBBkXe2RnRsdet6lx4vkOylMQkGRgR1tvPrcTXH9LRUdzJ0N6BSFcL133rfRxPw_AtKvuQ=s900-c-k-c0x00ffffff-no-rj",
+    "source": "https://www.youtube.com/channel/UCmGoMklvZK8WkysflLN6oIg",
+    "credit": "صفحهٔ معرفی امین و امید"
+  },
+  "جلال همتی": {
+    "image": "https://upload.wikimedia.org/wikipedia/fa/7/73/Jalal-Hemati-500x500.jpg?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+    "source": "https://fa.wikipedia.org/wiki/جلال_همتی",
+    "credit": "صفحهٔ معرفی جلال همتی"
+  },
+  "داریوش رفیعی": {
+    "image": "https://thumb.wikimedia.org/wikipedia/fa/thumb/c/c0/Dariush-Rafii.jpg/250px-Dariush-Rafii.jpg?utm_source=fa.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "source": "https://fa.wikipedia.org/wiki/داریوش_رفیعی",
+    "credit": "صفحهٔ معرفی داریوش رفیعی"
+  },
+  "علی دانیال": {
+    "image": "https://cdn1.telesco.pe/file/ua6jawIP_kmbCdb1jLBLGQ43AsnaYUbN-6_XGft4Udfd0dEZ-I_khHcCYcSCO_MhtIe1VZPOdRHrMZFiC_R9SjL_YpBybpmHDfDul4TYC7lGhbZFuWDRwRbLU6U05cVb52jMENsOcIWaBcRq1lstshf-BAj7Fc39hKIvJvCoLF8ThvuNwrukdjVaQ4Yh-4ct12IX21zKsNwwnLuYJZH_A6-FEDdJ87vQYFOHxuJ10EViZRcQKPfqj52pwaFotMNRvGrMqFzh7K6ikCvxOhqx4pIROW4h3xw_NemrydYDbUEJy70ize_zg0x7BDSS2F772G2lLAxPNMzcMjRLN1W3Pg.jpg",
+    "source": "https://t.me/s/alidanialmusic?before=711",
+    "credit": "صفحهٔ معرفی علی دانیال"
+  },
+  "مهرداد نصرتی": {
+    "image": "https://photokade.com/wp-content/uploads/mehrdadnosrati-photokade-com-1.jpg",
+    "source": "https://photokade.com/بیوگرافی-مهرداد-نصرتی/",
+    "credit": "صفحهٔ معرفی مهرداد نصرتی"
   }
 }
