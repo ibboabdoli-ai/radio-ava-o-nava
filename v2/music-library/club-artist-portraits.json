@@ -39,12 +39,12 @@
   },
   "ابی": {
     "credit": "Arad Mojtahedi",
-    "image": "./assets/archive/ebi.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/ebi.jpg",
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Ebi_Live_In_Montreal_03.jpg"
   },
   "امیرحسین افتخاری": {
-    "image": "./assets/archive/amirhossein-eftekhari.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/amirhossein-eftekhari.jpg",
     "source": "https://music.apple.com/us/artist/amirhossein-eftekhari/1170511891"
   },
   "اندی": {
@@ -53,7 +53,7 @@
   },
   "ایرج خواجه امیری": {
     "credit": "Hossein Tahavori / Tasnim News Agency",
-    "image": "./assets/archive/iraj-khajeh-amiri.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/iraj-khajeh-amiri.jpg",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Iraj.jpg"
   },
@@ -71,7 +71,7 @@
   },
   "حامد نیک‌پی": {
     "credit": "Pouria Afkhami",
-    "image": "./assets/archive/hamed-nikpay.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/hamed-nikpay.jpg",
     "license": "https://creativecommons.org/licenses/by-sa/4.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Hamed_Nikpey_Photo_by_Pouria_Afkhami_aka_pixoos_01.jpg"
   },
@@ -80,7 +80,7 @@
     "source": "https://sazbin.com/artist/ar-1tz1v2s"
   },
   "حسن زیرک": {
-    "image": "./assets/archive/hassan-zirak.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/hassan-zirak.jpg",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Zirak.jpg"
   },
@@ -97,7 +97,7 @@
     "source": "https://www.deezer.com/artist/4743682"
   },
   "دلکش": {
-    "image": "./assets/archive/delkash.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/delkash.jpg",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Delkesh.jpg"
   },
@@ -166,7 +166,7 @@
   ],
   "شهرام ناظری": {
     "credit": "Hamed Malekpour / Tasnim News Agency",
-    "image": "./assets/archive/shahram-nazeri.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/shahram-nazeri.jpg",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Shahram_Nazeri_2017_02_%28cropped%29.jpg"
   },
@@ -210,7 +210,7 @@
   },
   "محمدرضا شجریان": {
     "credit": "Hamed Malekpour / Tasnim News Agency",
-    "image": "./assets/archive/mohammad-reza-shajarian.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/mohammad-reza-shajarian.jpg",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Mohamdreza_Shajarian_1.jpg"
   },
@@ -228,7 +228,7 @@
   },
   "منوچهر سخایی": {
     "credit": "مجلهٔ موزیک ایران",
-    "image": "./assets/archive/manouchehr-sakhaei.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/manouchehr-sakhaei.jpg",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Manouchehr_Sakhaei_1972.jpg"
   },
@@ -242,7 +242,7 @@
   },
   "ناصر رزازی": {
     "credit": "Voice of America",
-    "image": "./assets/archive/nasser-razazi.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/nasser-razazi.jpg",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Nasir_Rezaz%C3%AE_%28cropped%29.jpg"
   },
@@ -272,12 +272,132 @@
   },
   "گوگوش": {
     "credit": "Bahman / Calliopejen / Kimse",
-    "image": "./assets/archive/googoosh.jpg",
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/googoosh.jpg",
     "license": "https://creativecommons.org/licenses/by/2.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Googooshcrop.jpg"
   },
   "یاسین ترکی": {
     "image": "https://sazbin.com/api/media/file/cover-n2s051.webp",
     "source": "https://sazbin.com/artist/ar-tc40ch"
+  },
+  "دنیا دادرسان": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/donya-dadrasan.jpg",
+    "credit": "سلام خانوم",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Donya_Concert%27s_In_LA.jpg"
+  },
+  "Donya Dadrasan": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/donya-dadrasan.jpg",
+    "credit": "سلام خانوم",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Donya_Concert%27s_In_LA.jpg"
+  },
+  "آرمان گرشاسبی": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/arman-garshasbi.jpg",
+    "credit": "Emad Nemati",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Chaartaar_group.jpg"
+  },
+  "Arman Garshasbi": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/arman-garshasbi.jpg",
+    "credit": "Emad Nemati",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Chaartaar_group.jpg"
+  },
+  "علیرضا طلیسچی": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/alireza-talischi.jpg",
+    "credit": "امیر فرزانه",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Alireza-Talischi-Fajr-33.jpg"
+  },
+  "Alireza Talischi": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/alireza-talischi.jpg",
+    "credit": "امیر فرزانه",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Alireza-Talischi-Fajr-33.jpg"
+  },
+  "بابک جهانبخش": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/babak-jahanbakhsh.jpg",
+    "credit": "Mohammad Hassanzadeh / Tasnim News Agency",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Babak_Jahanbakhsh.jpg"
+  },
+  "Babak Jahanbakhsh": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/babak-jahanbakhsh.jpg",
+    "credit": "Mohammad Hassanzadeh / Tasnim News Agency",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Babak_Jahanbakhsh.jpg"
+  },
+  "بهنام بانی": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/behnam-bani.jpg",
+    "credit": "Hossein Tahavori / Tasnim News Agency",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Behnam_Bani.jpg"
+  },
+  "Behnam Bani": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/behnam-bani.jpg",
+    "credit": "Hossein Tahavori / Tasnim News Agency",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Behnam_Bani.jpg"
+  },
+  "سوگند": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/sogand.png",
+    "credit": "BBC Persian",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sogand_Soheili_%28cropped%29.png"
+  },
+  "Sogand": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/sogand.png",
+    "credit": "BBC Persian",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sogand_Soheili_%28cropped%29.png"
+  },
+  "فرزاد فرزین": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/farzad-farzin.jpg",
+    "credit": "Prince rachid",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:FarzadFarzin.jpg"
+  },
+  "Farzad Farzin": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/farzad-farzin.jpg",
+    "credit": "Prince rachid",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:FarzadFarzin.jpg"
+  },
+  "علیرضا قربانی": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/alireza-ghorbani.jpg",
+    "credit": "Mehdi Bolourian / Fars News Agency",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Alireza_Ghorbani.jpg"
+  },
+  "Alireza Ghorbani": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/alireza-ghorbani.jpg",
+    "credit": "Mehdi Bolourian / Fars News Agency",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Alireza_Ghorbani.jpg"
+  },
+  "مرتضی پاشایی": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/morteza-pashaei.jpg",
+    "credit": "Masoud Saki / Mehr News Agency",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Morteza_Pashaei.jpg"
+  },
+  "Morteza Pashaei": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/morteza-pashaei.jpg",
+    "credit": "Masoud Saki / Mehr News Agency",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Morteza_Pashaei.jpg"
+  },
+  "مسعود صادقلو": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/masoud-sadeghloo.jpg",
+    "credit": "Amir Farzaneh",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%DA%A9%D9%86%D8%B3%D8%B1%D8%AA_%D9%85%D8%B3%D8%B9%D9%88%D8%AF_%D8%B5%D8%A7%D8%AF%D9%82%D9%84%D9%88_%D8%AF%D8%B1_%D8%B3%DB%8C%D8%AF%D9%86%DB%8C_-_1.jpg"
+  },
+  "Masoud Sadeghloo": {
+    "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/masoud-sadeghloo.jpg",
+    "credit": "Amir Farzaneh",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%DA%A9%D9%86%D8%B3%D8%B1%D8%AA_%D9%85%D8%B3%D8%B9%D9%88%D8%AF_%D8%B5%D8%A7%D8%AF%D9%82%D9%84%D9%88_%D8%AF%D8%B1_%D8%B3%DB%8C%D8%AF%D9%86%DB%8C_-_1.jpg"
   }
 }
