@@ -862,5 +862,78 @@
     "image": "https://sazbin.com/api/media/file/vigen-w.webp",
     "source": "https://sazbin.com/artist/vigen",
     "credit": "صفحهٔ هنرمند در سازبین"
-  }
+  },
+  "ایرج بسطامی": {
+    "image": "https://farsichart.com/media/artists/iraj-bastami.webp",
+    "source": "https://farsichart.com/artists/iraj-bastami",
+    "credit": "عکس صفحهٔ هنرمند در فارسی‌چارت"
+  },
+  "ایوان بند": {
+    "image": "https://farsichart.com/media/artists/evan-band.webp",
+    "source": "https://farsichart.com/artists/evan-band",
+    "credit": "عکس صفحهٔ هنرمند در فارسی‌چارت"
+  },
+  "داوود بهبودی": {
+    "image": "https://farsichart.com/media/artists/davood-behboodi.webp",
+    "source": "https://farsichart.com/artists/davood-behboodi",
+    "credit": "عکس صفحهٔ هنرمند در فارسی‌چارت"
+  },
+  "سینا سرلک": {
+    "image": "https://farsichart.com/media/artists/sina-sarlak.webp",
+    "source": "https://farsichart.com/artists/sina-sarlak",
+    "credit": "عکس صفحهٔ هنرمند در فارسی‌چارت"
+  },
+  "فریدون فرخزاد": {
+    "image": "https://farsichart.com/media/artists/fereydoun-farrokhzad.webp",
+    "source": "https://farsichart.com/artists/fereydoun-farrokhzad",
+    "credit": "عکس صفحهٔ هنرمند در فارسی‌چارت"
+  },
+  "کیارش": {
+    "image": "https://i.scdn.co/image/ab6761610000e5ebdc1679f9efab662ec2d850cd",
+    "source": "https://open.spotify.com/artist/2XhlhIak1gODMQLGhkPQwJ",
+    "credit": "پروفایل هنرمند در اسپاتیفای"
+  },
+  "محمد لطفی": {
+    "image": "https://farsichart.com/media/artists/mohammad-lotfi.webp",
+    "source": "https://farsichart.com/artists/mohammad-lotfi",
+    "credit": "عکس صفحهٔ هنرمند در فارسی‌چارت"
+  },
+  "مسیح و آرش": {
+    "image": "https://yt3.googleusercontent.com/GwQ3H405ve8ELsniEjQnxX3jVqu9TEYGmyxpqZKC9vUGb5-lKCSPPZo5eFrQThe5zYwjx3mR=s360-c-k-c0x00ffffff-no-rj",
+    "source": "https://www.youtube.com/channel/UCavMjRiBmyOsBlyarcI9xLQ",
+    "credit": "کانال رسمی مسیح و آرش"
+  },
+  "ملک محمد مسعودی": {
+    "image": "https://i.ytimg.com/vi/BU_W1RIPkcs/maxresdefault.jpg",
+    "source": "https://www.youtube.com/watch?v=BU_W1RIPkcs",
+    "credit": "گفت‌وگوی مقام آوا با ملک محمد مسعودی"
+  },
+  "مهیار": {
+    "image": "https://i.scdn.co/image/ab6761610000e5eb2b29b8b3597001327cb5b6b6",
+    "source": "https://open.spotify.com/artist/6GQ9vH1rq23GZhKYrXak9v",
+    "credit": "پروفایل هنرمند در اسپاتیفای"
+  },
+  "مسیح و آرش AP": {
+    "image": "https://yt3.googleusercontent.com/GwQ3H405ve8ELsniEjQnxX3jVqu9TEYGmyxpqZKC9vUGb5-lKCSPPZo5eFrQThe5zYwjx3mR=s360-c-k-c0x00ffffff-no-rj",
+    "source": "https://www.youtube.com/channel/UCavMjRiBmyOsBlyarcI9xLQ",
+    "credit": "کانال رسمی مسیح و آرش"
+  },
+  "مسیح و آرش ای پی": {
+    "image": "https://yt3.googleusercontent.com/GwQ3H405ve8ELsniEjQnxX3jVqu9TEYGmyxpqZKC9vUGb5-lKCSPPZo5eFrQThe5zYwjx3mR=s360-c-k-c0x00ffffff-no-rj",
+    "source": "https://www.youtube.com/channel/UCavMjRiBmyOsBlyarcI9xLQ",
+    "credit": "کانال رسمی مسیح و آرش"
+  },
+  "عرشیاس و بابک جهانبخش": [
+    {
+      "image": "https://i.scdn.co/image/ab6761610000e5ebdb2449a7b87a40f88189655a",
+      "source": "https://open.spotify.com/artist/7qmsWFIFRIOSwKfNqxFYI2",
+      "credit": "پروفایل هنرمند در اسپاتیفای"
+    },
+    {
+      "image": "https://radio.ibboabdoli.com/v2/music-library/assets/archive/babak-jahanbakhsh.jpg",
+      "credit": "Mohammad Hassanzadeh / Tasnim News Agency",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Babak_Jahanbakhsh.jpg"
+    }
+  ]
 }
