@@ -1,5 +1,7 @@
 (() => {
   const shortcut = document.getElementById('installShortcut');
+  const store = document.getElementById('androidStore');
+  const android = /Android/i.test(navigator.userAgent);
   const button = document.getElementById('nativeInstall');
   const guide = document.getElementById('manualInstall');
   const status = document.getElementById('installStatus');
@@ -10,7 +12,7 @@
 
   function render() {
     const inApp = installed || standalone.matches || navigator.standalone === true;
-    shortcut.hidden = inApp;
+    shortcut.hidden = inApp && !android;
     button.hidden = inApp || !promptEvent || prompting;
     guide.hidden = inApp || !!promptEvent || prompting;
     if (inApp) status.textContent = 'رادیو به‌صورت اپ در دسترس است.';
@@ -53,7 +55,14 @@
     render();
   });
   standalone.addEventListener?.('change', render);
-  shortcut.addEventListener('click', install);
+  if (android) {
+    shortcut.href = store.href;
+    shortcut.target = store.target;
+    shortcut.rel = store.rel;
+    shortcut.textContent = 'دانلود اندروید';
+  } else {
+    shortcut.addEventListener('click', install);
+  }
   button.addEventListener('click', install);
   render();
 })();

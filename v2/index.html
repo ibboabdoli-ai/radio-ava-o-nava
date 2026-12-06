@@ -37,7 +37,7 @@
   <script src="radio-menu.js" defer></script>
   <script src="media-commands.js?v=4" defer></script>
   <script src="radio-preview.js?v=4" defer></script>
-  <script src="phone-install.js" defer></script>
+  <script src="phone-install.js?v=2" defer></script>
   <script src="radio-continuous-nav.js?v=1" defer></script>
 </head>
 <body data-radio-page="home">
@@ -79,10 +79,12 @@
             <div class="panel"><p id="contestStatus">در حال دریافت…</p><a id="contest" hidden target="_blank" rel="noopener noreferrer">مشاهدهٔ فرم مسابقه ↗</a></div>
           </details>
           <details id="install" name="radio-menu"><summary><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>نصب روی گوشی</summary>
-            <div class="panel"><p id="installStatus" role="status"></p><button class="listen" id="nativeInstall" hidden>نصب اپ رادیو</button>
+            <div class="panel">
+              <a id="androidStore" href="https://play.google.com/store/apps/details?id=com.ibboabdoli.radio" target="_blank" rel="noopener noreferrer">دانلود نسخهٔ اندروید از گوگل‌پلی</a>
+              <p id="installStatus" role="status"></p><button class="listen" id="nativeInstall" hidden>نصب نسخهٔ وب رادیو</button>
               <div id="manualInstall"><div class="choices" aria-label="نوع گوشی"><button data-platform="ios" aria-pressed="true">آیفون</button><button data-platform="android" aria-pressed="false">اندروید</button></div>
               <ol id="ios"><li>در Safari روی «اشتراک‌گذاری» (Share) بزن.</li><li>«افزودن به صفحهٔ اصلی» (Add to Home Screen) را انتخاب کن.</li><li>اگر «Open as Web App» را دیدی، روشنش کن و «افزودن» (Add) را بزن.</li></ol>
-              <ol id="android" hidden><li>سایت رادیو را در Chrome باز کن.</li><li>از منوی سه‌نقطه، «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را بزن.</li><li>نصب را تأیید کن.</li></ol>
+              <ol id="android" hidden><li>برای نصب نسخهٔ وب، سایت رادیو را در Chrome باز کن.</li><li>از منوی سه‌نقطه، «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را بزن.</li><li>نصب را تأیید کن.</li></ol>
               </div></div>
           </details>
         </div>
