@@ -61,6 +61,9 @@
     shortcut.rel = store.rel;
     shortcut.textContent = 'دانلود اندروید';
   } else {
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      shortcut.textContent = 'نصب نسخهٔ وب روی آیفون';
+    }
     shortcut.addEventListener('click', install);
   }
   button.addEventListener('click', install);

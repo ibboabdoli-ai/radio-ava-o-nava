@@ -19,6 +19,24 @@ header img { width: 29px; height: 29px; border-radius: 50%; }
 .choices button { border-radius: 12px; padding: 6px 13px; background: #30302e; }
 .choices [aria-pressed=true] { background: #f0d0a0; color: #231a10; }
 .install-shortcut { margin-inline-start: auto; padding: 8px 14px; background: #292721; color: #f3ca90; border-radius: 22px; font-size: .86rem; }
+.home-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 52px;
+  margin-block-start: 12px;
+  padding: .65rem 1.15rem;
+  border-radius: 12px;
+  background: #f5cd8c;
+  color: #221a10;
+  font-weight: 800;
+  text-align: center;
+}
+.home-download span { font-size: 1.35rem; line-height: 1; }
+.home-download:hover { background: #ffe3b4; }
+@media (min-width: 800px) { .home-download { width: fit-content; min-width: 280px; } }
+body:has(#home:not([hidden])) #installShortcut[href^="https://play.google.com/"] { display: none; }
 #installStatus:empty { display: none; }
 footer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 .mini .open-player { display: flex; gap: 10px; width: auto; height: auto; min-height: 44px; min-width: 0; flex: 1; text-align: start; align-items: center; }
