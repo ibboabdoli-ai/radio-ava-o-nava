@@ -25,7 +25,7 @@ a:hover,button:hover:not(:disabled){filter:brightness(1.14)}
 .page-head{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
 .library-personal{display:inline-flex;align-items:center;min-height:44px;padding-inline:.7rem;color:#f1cc91;font-size:.9rem}
 .library-personal[aria-current]{color:#ffdb9f;text-decoration:underline;text-underline-offset:.28em}
-.archive-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.38rem;margin-block:0 .85rem}
+.archive-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.38rem;margin-block:0 .85rem}
 .archive-tabs a{display:grid;place-items:center;min-height:44px;text-align:center;padding:.32rem .12rem;border:1px solid var(--edge);border-radius:.7rem;background:#222221;color:#e8e3db;font-size:.86rem;font-weight:650}
 .archive-tabs a[aria-current]{color:#ffe3b4;border-color:#d7b37a80;background:#352d23}
 .personal-collections{display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap;margin-block:1rem}

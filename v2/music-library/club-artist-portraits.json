@@ -1156,5 +1156,429 @@
     "source": "https://music.apple.com/mu/album/tiki-taka-single/1870838229",
     "credit": "کاور انتشار مشترک Tiki Taka",
     "artwork": true
+  },
+  "شهرام شکوهی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/0b6064b0785641915e6426db4d39df3e/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/4049398"
+  },
+  "حجت اشرف زاده": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/d3169e7eb815ba999e817ec42541cdc0/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/12041488"
+  },
+  "امیر عباس گلاب": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/c76d554c5153fcadddc0a3257a4d9c11/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/6852387"
+  },
+  "لیلا فروهر": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/2cb2aca9d0e56b152b3977d5cddf7ef3/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1258744"
+  },
+  "علی یاسینی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/575f94029074a20f218bf99eb4008aaa/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/12786747"
+  },
+  "هوروش بند": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/d83bc0e93fcd4bd464a681ed65992100/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/12565202"
+  },
+  "حمید هیراد": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/dbdaf5b36f3b41c287ca8266c7b9b299/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/12743775"
+  },
+  "کسری زاهدی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/8aeb5b60e144b4e824579ae10dada5d5/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/61888742"
+  },
+  "سینا شعبانخانی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/6ee53f486163cc165032dfd5d0eaddad/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/11341384"
+  },
+  "والایار": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/80c1a459a372d4f8260fd8af778568d4/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/5701152"
+  },
+  "آغاسی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/8c077a5deb2cb67ef51e082185619611/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1259160"
+  },
+  "امین حبیبی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/9b294229a25ed0448d0ccb2299c96edc/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/5303853"
+  },
+  "چارتار": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/5994e780f5d980b3fb103331d24868ec/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/5538977"
+  },
+  "محسن ابراهیم زاده": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/b9c81686702655508e694e7c0a5f6e3c/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/11715497"
+  },
+  "ایرج مهدیان": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/c7427e625e6c243ccdfe41cf60d9d1fc/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/226508555"
+  },
+  "شهرام صولتی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/4c8c4c25eb02fb8d0106d84376a786cd/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1093829"
+  },
+  "امیر ماهان": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/5c07f2bf0ba3ef6b3517abeec20492b4/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/70994462"
+  },
+  "امید جهان": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/912b8c57db2228615a73aba0c40a6371/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/6529787"
+  },
+  "احمد آزاد": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/a3cce1f7293a4cd31f4dcad27d2f81da/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1258403"
+  },
+  "فریدون آسرایی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/f60d2702ceda0439bf4fa1432187bb47/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/7309288"
+  },
+  "ماکان بند": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/875785fb52f6fa668039c133a0661204/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/12711825"
+  },
+  "فرشید امین": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/3ad09420090ccf639c7e8e723bf9722b/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1166846"
+  },
+  "کوروش یغمایی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/5ea45027f3084be52550e4b27c33dff4/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/479588"
+  },
+  "حسین پارسا": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/b134c47fd9735e201f85edf973985395/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/125061492"
+  },
+  "مرتضی احمدی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/fc2479b726094e3e0d0c6c5c622ae08f/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/4064822"
+  },
+  "مهدی یغمایی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/20379dc94b69cb2c7aa27fd4f59ad8a1/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1668013"
+  },
+  "مجید خراطها": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/8cb3ccd705c09d5db3383c6941fd91cc/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/4629652"
+  },
+  "آرش ای پی": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/6d75601d30834614f5452e60ac7d8b8b/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/8621442"
+  },
+  "سوزان روشن": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/478df1f09e2a5bbcfc07ee1db1d13c3b/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1359413"
+  },
+  "شاهین بنان": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/ae8def83d998154b26f2a6caffe47ef7/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/68365742"
+  },
+  "پازل بند": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/530568b866ce58e21b7c0b2a81a8f41f/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/5626435"
+  },
+  "سهیل مهرزادگان": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/40d99a4857fd6f299c33e09f786300d1/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/61862492"
+  },
+  "کاوه آفاق": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/111f4a97167db21bb6b547b31abc9449/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/5259860"
+  },
+  "شهاب مظفری": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/b05adb1790f4cb490b7b37f734bc1079/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/11341382"
+  },
+  "عهدیه": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/db1f99573f6e741d96c5fe2d9c762c2b/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1176778"
+  },
+  "مهران آتش": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/adbdd83885d1d93dac481281aaf38d12/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/5319173"
+  },
+  "شهرام شب پره": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/b809f4062157b0a5a94278f822398c25/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1247731"
+  },
+  "امیر شاملو": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/a7847407009a03c801057eded064cb14/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1642811"
+  },
+  "دنگ شو": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/b9e106bf8851b3a75f70ac7a86317e90/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1046280"
+  },
+  "Dekamond": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/8e79071c7065babfd7e466e97c5fbe92/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/209685927"
+  },
+  "HilalDeep": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/1f854b0ee002d64443c0df98556c1497/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/120658752"
+  },
+  "Mehdi Asadi": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/f1fc79645c2c687d45e46977e0e26583/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/4939586"
+  },
+  "Simge": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/908d0545255bdaa93da39e59631fa9aa/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1385987"
+  },
+  "Ebi Aali": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/71f6947a10c3e88b0a16839582cd2fd3/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/136470922"
+  },
+  "Ainaghme": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/c3dd8237fc735042b6d460a981e3f1b0/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/404227252"
+  },
+  "Zedbazi": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/26c60088921fba1d38cbd999b39f1250/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/1622437"
+  },
+  "TIESTO": {
+    "image": "https://cdn-images.dzcdn.net/images/artist/b6ff15612b6ef51e5a552e4bd6abefd6/250x250-000000-80-0-0.jpg",
+    "source": "https://www.deezer.com/artist/434"
+  },
+  "مانی رهنما": {
+    "source": "https://www.deezer.com/artist/1214547",
+    "image": "https://cdn-images.dzcdn.net/images/artist/2d704901c3c46a7b3b59a9e48d77eb1c/250x250-000000-80-0-0.jpg"
+  },
+  "رامین بی باک": {
+    "source": "https://www.deezer.com/artist/4604758",
+    "image": "https://cdn-images.dzcdn.net/images/artist/dae9f1b54162d16ebc753c1f86597840/250x250-000000-80-0-0.jpg"
+  },
+  "پرواز همای": {
+    "source": "https://www.deezer.com/artist/5769147",
+    "image": "https://cdn-images.dzcdn.net/images/artist/8b9e08e804db42403dd61e4d714e7644/250x250-000000-80-0-0.jpg"
+  },
+  "تی ام بکس": {
+    "source": "https://www.deezer.com/artist/5294744",
+    "image": "https://cdn-images.dzcdn.net/images/artist/74a3d4fc2b3541c0f8ce9847f737af4e/250x250-000000-80-0-0.jpg"
+  },
+  "شایان یو": {
+    "source": "https://www.deezer.com/artist/173861447",
+    "image": "https://cdn-images.dzcdn.net/images/artist/7ccaf0b6329829ff7b2bbdde8f07b406/250x250-000000-80-0-0.jpg"
+  },
+  "شهیاد": {
+    "source": "https://www.deezer.com/artist/1247532",
+    "image": "https://cdn-images.dzcdn.net/images/artist/6cddd8f8876a2bef933c52c4ce119e1a/250x250-000000-80-0-0.jpg"
+  },
+  "سیما بینا": {
+    "source": "https://www.deezer.com/artist/1165485",
+    "image": "https://cdn-images.dzcdn.net/images/artist/456d72e05ee88e44e657afaa21daa6f9/250x250-000000-80-0-0.jpg"
+  },
+  "امیر آرام": {
+    "source": "https://www.deezer.com/artist/1258614",
+    "image": "https://cdn-images.dzcdn.net/images/artist/5cd9a9ef172ae0022b719f096b984dca/250x250-000000-80-0-0.jpg"
+  },
+  "محمد حشمتی": {
+    "source": "https://www.deezer.com/artist/5742207",
+    "image": "https://cdn-images.dzcdn.net/images/artist/6d1113cb2c551a5fb1c87a1e0aa0feb0/250x250-000000-80-0-0.jpg"
+  },
+  "رضا کرمی تارا": {
+    "source": "https://www.deezer.com/artist/125710032",
+    "image": "https://cdn-images.dzcdn.net/images/artist/ef5be1a4aff9abab15c1598bb7908921/250x250-000000-80-0-0.jpg"
+  },
+  "ناصر پورکرم": {
+    "source": "https://www.deezer.com/artist/87376852",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a010bb3761228a19fc7210f77cf266d6/250x250-000000-80-0-0.jpg"
+  },
+  "محسن نامجو": {
+    "source": "https://www.deezer.com/artist/297448",
+    "image": "https://cdn-images.dzcdn.net/images/artist/b6364ff4ebcef01edf751ef0ff14e0bf/250x250-000000-80-0-0.jpg"
+  },
+  "ناصر مسعودی": {
+    "source": "https://www.deezer.com/artist/4954512",
+    "image": "https://cdn-images.dzcdn.net/images/artist/b43ae8f72241bc8b636ac37ffe8c2238/250x250-000000-80-0-0.jpg"
+  },
+  "علی نواب": {
+    "source": "https://www.deezer.com/artist/86991262",
+    "image": "https://cdn-images.dzcdn.net/images/artist/48ee62fe09f670e4365623e3e69b2a35/250x250-000000-80-0-0.jpg"
+  },
+  "علی عبدالمالکی": {
+    "source": "https://www.deezer.com/artist/5306221",
+    "image": "https://cdn-images.dzcdn.net/images/artist/0ed2fe829f642e350fbcaf60a9b987d9/250x250-000000-80-0-0.jpg"
+  },
+  "سامان جلیلی": {
+    "source": "https://www.deezer.com/artist/6001312",
+    "image": "https://cdn-images.dzcdn.net/images/artist/dc0b7dc74be85d20b50c788cc9ab29ce/250x250-000000-80-0-0.jpg"
+  },
+  "امید حاجیلی": {
+    "source": "https://www.deezer.com/artist/3975661",
+    "image": "https://cdn-images.dzcdn.net/images/artist/1ef6021a704982301dbe97a7e116129f/250x250-000000-80-0-0.jpg"
+  },
+  "علی منتظری": {
+    "source": "https://www.deezer.com/artist/51071632",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a8f21f64526e0149952314625fd58a95/250x250-000000-80-0-0.jpg"
+  },
+  "یوسف زمانی": {
+    "source": "https://www.deezer.com/artist/12604347",
+    "image": "https://cdn-images.dzcdn.net/images/artist/87315277c5cb3e0646665fdd5223ce02/250x250-000000-80-0-0.jpg"
+  },
+  "کاکو بند": {
+    "source": "https://www.deezer.com/artist/10837644",
+    "image": "https://cdn-images.dzcdn.net/images/artist/4e01f6d01e389434d45d164d1d4f8109/250x250-000000-80-0-0.jpg"
+  },
+  "میلاد بابایی": {
+    "source": "https://www.deezer.com/artist/11430726",
+    "image": "https://cdn-images.dzcdn.net/images/artist/5c3c385c15b1115589a22abad697fdbf/250x250-000000-80-0-0.jpg"
+  },
+  "شهاب رمضان": {
+    "source": "https://www.deezer.com/artist/1668012",
+    "image": "https://cdn-images.dzcdn.net/images/artist/7511db301ddeae5f4e79524a8177dbdf/250x250-000000-80-0-0.jpg"
+  },
+  "مهدی یراحی": {
+    "source": "https://www.deezer.com/artist/5294619",
+    "image": "https://cdn-images.dzcdn.net/images/artist/ed3018ed0b7b3426475b8b0ccf5f75c6/250x250-000000-80-0-0.jpg"
+  },
+  "مسعود امامی": {
+    "source": "https://www.deezer.com/artist/5294682",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a6e0b00045e306743b35aac4943e78c8/250x250-000000-80-0-0.jpg"
+  },
+  "سعید آسایش": {
+    "source": "https://www.deezer.com/artist/5303938",
+    "image": "https://cdn-images.dzcdn.net/images/artist/c01958e8daef229b84935b82ea5b7342/250x250-000000-80-0-0.jpg"
+  },
+  "کیان پورتراب": {
+    "source": "https://www.deezer.com/artist/5173282",
+    "image": "https://cdn-images.dzcdn.net/images/artist/971553e87f48591db3ce4a74c07e76d6/250x250-000000-80-0-0.jpg"
+  },
+  "رضا یزدانی": {
+    "source": "https://www.deezer.com/artist/1252896",
+    "image": "https://cdn-images.dzcdn.net/images/artist/7e52abc4709e1bc22ec87df07c63f67b/250x250-000000-80-0-0.jpg"
+  },
+  "حمید عسکری": {
+    "source": "https://www.deezer.com/artist/1156364",
+    "image": "https://cdn-images.dzcdn.net/images/artist/ac1a30841fe5e9eed701d9c691fd387a/250x250-000000-80-0-0.jpg"
+  },
+  "هیپ‌هاپولوژیست": {
+    "source": "https://www.deezer.com/artist/89771612",
+    "image": "https://cdn-images.dzcdn.net/images/artist/50536ee109bda430d91dab5944c91c9d/250x250-000000-80-0-0.jpg"
+  },
+  "حسین تهی": {
+    "source": "https://www.deezer.com/artist/6938957",
+    "image": "https://cdn-images.dzcdn.net/images/artist/f6ff4a48225a32c6b1b01aebe576d87d/250x250-000000-80-0-0.jpg"
+  },
+  "امو بند": {
+    "source": "https://www.deezer.com/artist/13475105",
+    "image": "https://cdn-images.dzcdn.net/images/artist/7a3d933a81c26cbc41c8b90d30352bbf/250x250-000000-80-0-0.jpg"
+  },
+  "عمرو دیاب": {
+    "source": "https://www.deezer.com/artist/99345",
+    "image": "https://cdn-images.dzcdn.net/images/artist/04381e254ff4ad4c43ac62d7483fea0f/250x250-000000-80-0-0.jpg"
+  },
+  "تارکان": {
+    "source": "https://www.deezer.com/artist/3254",
+    "image": "https://cdn-images.dzcdn.net/images/artist/71f42a0742089955587933a5e97c41e7/250x250-000000-80-0-0.jpg"
+  },
+  "احمد کایا": {
+    "source": "https://www.deezer.com/artist/16617",
+    "image": "https://cdn-images.dzcdn.net/images/artist/f5ba578e789e470876984d5e0c894f5e/250x250-000000-80-0-0.jpg"
+  },
+  "شایع": {
+    "source": "https://www.deezer.com/artist/9021656",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a9033a3733db108c8bb56d740a4ce3de/250x250-000000-80-0-0.jpg"
+  },
+  "شارومین": {
+    "source": "https://www.deezer.com/artist/7939336",
+    "image": "https://cdn-images.dzcdn.net/images/artist/0b994522eb10944f279474af3dcf25f5/250x250-000000-80-0-0.jpg"
+  },
+  "پوبون": {
+    "source": "https://www.deezer.com/artist/11623855",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a8e0d6f7f525f4365f8749b9ae2a6a08/250x250-000000-80-0-0.jpg"
+  },
+  "Simon & Garfunkel": {
+    "source": "https://www.deezer.com/artist/2707",
+    "image": "https://cdn-images.dzcdn.net/images/artist/8af19eff0f0bc52edd24e0d19b6e0764/250x250-000000-80-0-0.jpg"
+  },
+  "Muazzez Ersoy": {
+    "source": "https://www.deezer.com/artist/101809",
+    "image": "https://cdn-images.dzcdn.net/images/artist/ec46365fecd43853683b2e5fc6007638/250x250-000000-80-0-0.jpg"
+  },
+  "Andy & Kouros": {
+    "source": "https://www.deezer.com/artist/1358589",
+    "image": "https://cdn-images.dzcdn.net/images/artist/3b2cadede5a0b3bdaf5c737839681a50/250x250-000000-80-0-0.jpg"
+  },
+  "Talk Down": {
+    "source": "https://www.deezer.com/artist/12852313",
+    "image": "https://cdn-images.dzcdn.net/images/artist/56b80406385f65b1b0212f2ea3fc10ca/250x250-000000-80-0-0.jpg"
+  },
+  "Nil Karaibrahimgil": {
+    "source": "https://www.deezer.com/artist/6015",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a5e88d1600c76724ea6b3e68db941bd6/250x250-000000-80-0-0.jpg"
+  },
+  "DJ Aligator": {
+    "source": "https://www.deezer.com/artist/11021",
+    "image": "https://cdn-images.dzcdn.net/images/artist/29de2aa532816366a4e2ec0dcdd09c52/250x250-000000-80-0-0.jpg"
+  },
+  "DUKE DUMONT": {
+    "source": "https://www.deezer.com/artist/397164",
+    "image": "https://cdn-images.dzcdn.net/images/artist/4118024e71bd7fe8346e41042b624491/250x250-000000-80-0-0.jpg"
+  },
+  "ZHU": {
+    "source": "https://www.deezer.com/artist/351586",
+    "image": "https://cdn-images.dzcdn.net/images/artist/bb1b3d224ddfe58a95aa7b18140d6000/250x250-000000-80-0-0.jpg"
+  },
+  "MEDUZA": {
+    "source": "https://www.deezer.com/artist/1403694",
+    "image": "https://cdn-images.dzcdn.net/images/artist/ab9d5b17af04e65b048b33fc2806f910/250x250-000000-80-0-0.jpg"
+  },
+  "enrique iglesias": {
+    "source": "https://www.deezer.com/artist/2792",
+    "image": "https://cdn-images.dzcdn.net/images/artist/7c0f867fb50b6c9302f991521e42e764/250x250-000000-80-0-0.jpg"
+  },
+  "MC Magic": {
+    "source": "https://www.deezer.com/artist/390301",
+    "image": "https://cdn-images.dzcdn.net/images/artist/54c849eb02c0b9d056703f32f3f2e209/250x250-000000-80-0-0.jpg"
+  },
+  "Leo Rojas": {
+    "source": "https://www.deezer.com/artist/1569288",
+    "image": "https://cdn-images.dzcdn.net/images/artist/97a56a90bfe5f315f048a77589431b46/250x250-000000-80-0-0.jpg"
+  },
+  "Shaggy": {
+    "source": "https://www.deezer.com/artist/461",
+    "image": "https://cdn-images.dzcdn.net/images/artist/2e74048a1d7271efc79b0d3a91fdf085/250x250-000000-80-0-0.jpg"
+  },
+  "Wham!": {
+    "source": "https://www.deezer.com/artist/216",
+    "image": "https://cdn-images.dzcdn.net/images/artist/8568f258d044cbe28b2dc7e0299ba099/250x250-000000-80-0-0.jpg"
+  },
+  "Indila": {
+    "source": "https://www.deezer.com/artist/4437965",
+    "image": "https://cdn-images.dzcdn.net/images/artist/d24d498af970c6feda6c2069cfdff56b/250x250-000000-80-0-0.jpg"
+  },
+  "Jessie J": {
+    "source": "https://www.deezer.com/artist/985109",
+    "image": "https://cdn-images.dzcdn.net/images/artist/a3bdd5018c0b557e1d740daac57f800a/250x250-000000-80-0-0.jpg"
+  },
+  "Inna": {
+    "source": "https://www.deezer.com/artist/288252",
+    "image": "https://cdn-images.dzcdn.net/images/artist/1d11298e5b3e7629277f1bc81ca707fb/250x250-000000-80-0-0.jpg"
+  },
+  "Vahid Moradi": {
+    "source": "https://www.deezer.com/artist/53591372",
+    "image": "https://cdn-images.dzcdn.net/images/artist/abc8b7e2e8fbf31b1275cac0eea79d79/250x250-000000-80-0-0.jpg"
+  },
+  "هلن": {
+    "source": "https://www.youtube.com/channel/UC1Av8mSfAwcckn8WSgKH6GQ",
+    "image": "https://yt3.googleusercontent.com/1IPS5TDXtLm1AaOan7V_7b9OKq3jdKml51xgBQg8mQY_VubjP1SjExIs0bjq_WhQV5pAtNJi5w=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "وصال علوی": {
+    "source": "https://open.spotify.com/artist/37vQzDil93dLz4CyHWH6u7",
+    "image": "https://i.scdn.co/image/ab6761610000e5ebdef7520fb7acb2690cc03002"
+  },
+  "Mastan": {
+    "source": "https://www.youtube.com/@mastan_music",
+    "image": "https://yt3.googleusercontent.com/E76BeE-Onvvm0CFw2-cptRCUewRxfcyMsHp93tWJh3sNoVtOFiKmxAzHE391ZhZIxoXrf4M3=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Phil Collins": {
+    "source": "https://www.deezer.com/artist/186",
+    "image": "https://cdn-images.dzcdn.net/images/artist/206b79a942ee278de023a9d3cd732f87/250x250-000000-80-0-0.jpg"
   }
 }

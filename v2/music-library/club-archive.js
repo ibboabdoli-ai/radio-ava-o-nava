@@ -21,6 +21,61 @@ const artistAliases=new Map(Object.entries({
   'Hamed Nikpay':'حامد نیک‌پی',
   'Arman Garshasbi':'آرمان گرشاسبی',
   'Donya Dadrasan':'دنیا دادرسان',
+  "ناصر زینعلی":"ناصر زینلی",
+  "امیرعباس گلاب":"امیر عباس گلاب",
+  "امیر حسین افتخاری":"امیرحسین افتخاری",
+  "شهرام شب‌ پره":"شهرام شب پره",
+  "شهرام شبپره":"شهرام شب پره",
+  "تی‌ام بکس":"تی ام بکس",
+  "شروین حاجی آقاپور":"شروین حاجی پور",
+  "فریدون فرخ زاد":"فریدون فرخزاد",
+  "گروه ایهام":"ایهام",
+  "شهریار قنبری":"شهیار قنبری",
+  "زانیار":"زانیار خسروی",
+  "Ehsan Daryadel":"احسان دریادل",
+  "Shadmehr Aghili":"شادمهر عقیلی",
+  "Shadmehr Aghili @MuSic1Online":"شادمهر عقیلی",
+  "Mehdi Darabi @MuSic1Online":"مهدی دارابی",
+  "Armin Zarei":"آرمین زارعی",
+  "Heydoo Hedayati":"حیدو هدایتی",
+  "Majid Razavi":"مجید رضوی",
+  "Sohrab Pakzad":"سهراب پاکزاد",
+  "Ehsan Khajeh Amiri":"احسان خواجه امیری",
+  "Mohsen Chavoshi":"محسن چاوشی",
+  "Xaniar Khosravi":"زانیار خسروی",
+  "Ragheb":"راغب",
+  "Mehdi Jahani":"مهدی جهانی",
+  "Moein":"معین",
+  "Davood Behboodi":"داوود بهبودی",
+  "Hayedeh":"هایده",
+  "Hayede":"هایده",
+  "Benyamin Bahadori":"بنیامین بهادری",
+  "Hassan Shamaeizadeh":"حسن شماعی زاده",
+  "Dariush":"داریوش اقبالی",
+  "Mahasti":"مهستی",
+  "Sirvan Khosravi":"سیروان خسروی",
+  "Haamim":"حامیم",
+  "Ali Lohrasbi":"علی لهراسبی",
+  "Mohammad Lotfi":"محمد لطفی",
+  "Ahmad Saeedi":"احمد سعیدی",
+  "علیشمس":"Alishmas",
+  "Homeyra":"حمیرا",
+  "Moein Z ~ Music-Fa.Com":"معین زد",
+  "Dariush [ musiceto.com]":"داریوش اقبالی",
+  "Vesal Alavi":"وصال علوی",
+  "Hoorosh Band":"هوروش بند",
+  "Kasra Zahedi":"کسری زاهدی",
+  "Mohsen Ebrahimzadeh":"محسن ابراهیم زاده",
+  "Shahram Solati":"شهرام صولتی",
+  "Amir Mahan":"امیر ماهان",
+  "Farshid Amin":"فرشید امین",
+  "Majid Kharatha":"مجید خراطها",
+  "Soheil Mehrzadegan":"سهیل مهرزادگان",
+  "Ramin Bibak":"رامین بی باک",
+  "Reza Yazdani":"رضا یزدانی",
+  "Hamid Askari":"حمید عسکری",
+  "Shayea":"شایع",
+  "دکاموند":"Dekamond",
 }).map(([alias,name])=>[normalize(alias),name]));
 const genreArtwork=new Map([
   ['تلفیقی','fusion'],['پاپ سنتی','fusion'],['بی کلام','instrumental'],['پاپ','pop'],['سنتی','traditional'],
@@ -42,7 +97,12 @@ let favoriteIds=new Set(readTrackIds(favoritesKey));
 const repeatLabels={off:'خاموش',all:'همهٔ فهرست',one:'یک آهنگ'};
 const genreOf=track=>track.genre?.trim()||unknown;
 const artistName=name=>artistAliases.get(normalize(name))||name?.trim()||'';
-const artistOf=track=>artistName(track.artist)||'هنرمند نامشخص';
+// These archive files credit an uploader in their artist tag.
+const recordingArtists=new Map([
+  ['638aa422-dda9-5186-8f12-2558b1b6f72f','Phil Collins'],
+  ['dca8070b-7d18-420f-a1ba-dcf519fbc815','ویگن'],
+]);
+const artistOf=track=>recordingArtists.get(track.id)||artistName(track.artist)||'هنرمند نامشخص';
 const artistKey=name=>normalize(artistName(name));
 const photosOf=name=>portraitFiles.get(artistKey(name))??[];
 const archiveUrl=(args={})=>archivePath+(Object.keys(args).length?'?'+new URLSearchParams(args):'');
@@ -206,7 +266,7 @@ function play(name,queue,track,shuffle=shuffleEnabled){
   if(!player.open)player.showModal();
 }
 function mediaArtwork(track){
-  return radioTrackArtwork(track,photosOf(track.artist).find(photo=>!photo.artwork)?.image);
+  return radioTrackArtwork(track,photosOf(artistOf(track)).find(photo=>!photo.artwork)?.image);
 }
 function paintTrackArt(element,base,track,artwork=mediaArtwork(track),loading='lazy'){
   element.className=base+' has-art art-'+trackArt(track);
@@ -296,10 +356,12 @@ function albumCards(items){
 }
 function renderDiscover(){
   const sections=[];
-  const latest=tracks.filter(track=>artistOf(track)!=='هنرمند نامشخص'&&genreOf(track)!=='آزمایشی').slice(0,6);
+  const now=Date.now();
+  const dayAgo=now-24*60*60*1000;
+  const latest=tracks.filter(track=>track.addedAt>=dayAgo&&track.addedAt<=now&&
+    artistOf(track)!=='هنرمند نامشخص'&&genreOf(track)!=='آزمایشی').slice(0,6);
   if(latest.length)sections.push(section('تازه‌های آرشیو',
-    listOf(latest.map(track=>trackButton(track,item=>play('تازه‌های آرشیو',latest,item))),'track-grid'),
-    link('همهٔ آهنگ‌ها ←',archiveUrl({view:'search',all:'1'}))));
+    listOf(latest.map(track=>trackButton(track,item=>play('تازه‌های آرشیو',latest,item))),'track-grid')));
   const featured=[...artists].sort((a,b)=>
     Number(portraitFiles.has(b[0]))-Number(portraitFiles.has(a[0])) ||
     b[1].songs.length-a[1].songs.length || collator.compare(a[1].name,b[1].name)).slice(0,6);
@@ -348,7 +410,7 @@ function renderArtist(terms){
 function searchQueue(shown,context){
   if(shown.length!==1)return shown;
   const [track]=shown;
-  const artist=artists.get(artistKey(track.artist));
+  const artist=artists.get(artistKey(artistOf(track)));
   const album=artist?.albums.find(collection=>collection.songs.includes(track));
   const related=[context,album?.songs,artist?.songs,styles.get(track.genre?.trim())]
     .find(group=>group?.length>1);
@@ -356,7 +418,7 @@ function searchQueue(shown,context){
 }
 function renderSearch(terms){
   const style=styles.get(view.genre),mood=moodLists.get(view.mood);
-  if(!terms.length&&!style&&!mood&&!view.all)return categorySections();
+  if(!terms.length&&!style&&!mood)return categorySections();
   const pool=style||mood?.tracks||tracks;
   const shown=pool.filter(track=>matches(searchable(track),terms));
   const result=[];
@@ -396,14 +458,20 @@ function render(){
 }
 function setView({restoreQuery=false}={}){
   const params=new URLSearchParams(location.search);
+  if(params.get('all')==='1'){
+    params.delete('all');
+    if(params.get('view')==='search'&&!['q','genre','mood','artist'].some(key=>params.get(key)?.trim()))params.delete('view');
+    const search=params.toString();
+    history.replaceState(history.state,'',location.pathname+(search?'?'+search:'')+location.hash);
+  }
   const artist=artistKey(params.get('artist'));
   const requested=params.get('view');
   const page=artist?'artists':['artists','albums','search','playlists','personal'].includes(requested)?requested:'discover';
-  view={page,artist,tab:params.get('tab'),album:normalize(params.get('album')),genre:params.get('genre'),mood:params.get('mood'),all:params.get('all')==='1'};
+  view={page,artist,tab:params.get('tab'),album:normalize(params.get('album')),genre:params.get('genre'),mood:params.get('mood')};
   if(restoreQuery)query.value=(params.get('q')||'').slice(0,100);
   const details=artists.get(artist);
   const title=artist?(details?.name||'خواننده'):
-    page==='search'?(view.genre||moodLists.get(view.mood)?.title||(view.all?'همهٔ آهنگ‌ها':'جست‌وجو')):
+    page==='search'?(view.genre||moodLists.get(view.mood)?.title||'جست‌وجو'):
       ({artists:'خواننده‌ها',albums:'آلبوم‌ها',playlists:'پلی‌لیست‌های رادیو',personal:'موسیقی من'})[page]||'آرشیو آهنگ‌ها';
   const desc=artist&&details?numberOf(details.songs.length,'قطعه')+' · '+numberOf(details.albums.length,'آلبوم'):
     page==='discover'?'آهنگ‌ها، خواننده‌ها و آلبوم‌های آوا و نوا':
@@ -418,14 +486,14 @@ function setView({restoreQuery=false}={}){
   get('hero-portrait').replaceChildren(...(details?[portrait(details)]:[]));
   setPhotoCredit(details);
   query.placeholder=page==='artists'&&!artist?'نام خواننده':page==='albums'?'نام آلبوم یا خواننده':'نام آهنگ، خواننده یا آلبوم';
-  const activeSection=page==='search'&&!view.genre&&!view.mood&&!view.all?'search':'discover';
+  const activeSection=page==='search'&&!view.genre&&!view.mood?'search':'discover';
   for(const tab of document.querySelectorAll('.radio-nav [data-page]')){
     if(tab.dataset.page===activeSection)tab.setAttribute('aria-current','page');
     else tab.removeAttribute('aria-current');
   }
   const archiveTabs=get('archive-tabs');
   archiveTabs.hidden=Boolean(artist)||page==='personal'||activeSection==='search';
-  const activeArchiveTab=page==='search'?(view.genre||view.mood?'playlists':view.all?'tracks':''):page;
+  const activeArchiveTab=page==='search'?(view.genre||view.mood?'playlists':''):page;
   for(const tab of archiveTabs.querySelectorAll('[data-archive-view]')){
     if(tab.dataset.archiveView===activeArchiveTab)tab.setAttribute('aria-current','page');
     else tab.removeAttribute('aria-current');
@@ -574,7 +642,7 @@ addEventListener('storage',event=>{
 });
 
 async function load(){
-  const imageData=fetch('./club-artist-portraits.json').then(response=>response.ok?response.json():{}).catch(()=>({}));
+  const imageData=fetch('./club-artist-portraits.json?v=2').then(response=>response.ok?response.json():{}).catch(()=>({}));
   const [response,portraits]=await Promise.all([fetch(libraryApi+'/api/library/tracks'),imageData]);
   for(const [name,value] of Object.entries(portraits)){
     const key=artistKey(name);
@@ -590,7 +658,7 @@ async function load(){
     if(!styles.has(style))styles.set(style,[]);
     styles.get(style).push(track);
     if(artistOf(track)==='هنرمند نامشخص')continue;
-    const key=artistKey(track.artist);
+    const key=artistKey(artistOf(track));
     if(!artists.has(key))artists.set(key,{name:artistOf(track),aliases:new Set(),songs:[],albums:[]});
     const artist=artists.get(key);
     artist.aliases.add(track.artist);
@@ -614,7 +682,7 @@ async function load(){
   for(const [id,mood] of moodLists){
     const tagged=tracks.filter(track=>track.playlistMoods?.includes(id)).sort(playedOrder);
     const saved=mood.songs.map(([artist,title])=>tracks.find(track=>
-      !Array.isArray(track.playlistMoods)&&artistKey(track.artist)===artistKey(artist)&&normalize(track.title)===normalize(title))).filter(Boolean);
+      !Array.isArray(track.playlistMoods)&&artistKey(artistOf(track))===artistKey(artist)&&normalize(track.title)===normalize(title))).filter(Boolean);
     mood.tracks=[...new Map([...tagged,...saved].map(track=>[track.id,track])).values()];
   }
   loaded=true;
