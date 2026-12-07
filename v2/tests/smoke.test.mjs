@@ -32,6 +32,15 @@ test('Public homepage serves the compact RTL radio with inline station menu and 
  new vm.Script(get('radio-menu.js'));
 });
 
+test('Live players show broadcast status without a public listener count',()=>{
+ for (const file of ['index.html','studio.html','player-preview.html']) {
+   assert.doesNotMatch(get(file),/id="(?:liveListeners|listenerCount)"|شنونده آنلاین|شنوندگان آنلاین/);
+ }
+ assert.match(get('index.html'),/id="liveAvailability"/);
+ assert.match(html,/id="stationState"/);
+ assert.match(html,/id="liveDuration"/);
+});
+
 test('Home and library share an ordered navigation with distinct destinations for songs and programmes',()=>{
  const origin='https://radio.example/v2/';
  const labels=['خانه','جست‌وجو','آرشیو آهنگ‌ها','برنامه‌ها'];
@@ -161,7 +170,7 @@ test('Timezone conversion in November 2026',()=>{
 test('One unified accessible responsive design, no obsolete style layers',()=>{
   for(const oldFile of ['mobile.css','polish.css','mobile-premium.css','audius.css'])
     assert.equal(existsSync(join(root,oldFile)),false,oldFile);
-  assert.match(html,/href="\.\/site\.css\?v=25"/);
+  assert.match(html,/href="\.\/site\.css\?v=26"/);
   assert.equal((html.match(/<link rel="stylesheet" href="\.\//g)||[]).length,3);
   assert.ok(html.includes('href="./studio.css?v=6"'));
   for(const oldFile of ['mobile.css','polish.css','mobile-premium.css','audius.css'])

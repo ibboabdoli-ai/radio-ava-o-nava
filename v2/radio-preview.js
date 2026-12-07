@@ -169,12 +169,11 @@ loadJson('shows.json').then(data => {
   if (byId('more')) byId('next').textContent = byId('contestStatus').textContent = 'اطلاعات بارگذاری نشد.';
 });
 
-// Listener count is fetched from Icecast; never display an invented count.
 (() => {
-  const badge = document.getElementById('liveListeners');
+  const badge = document.getElementById('liveAvailability');
   if (!badge) return;
   // The scoped public stats endpoint is distinct from the blocked Icecast status-json endpoint.
-  async function refreshListeners() {
+  async function refreshAvailability() {
     if (document.hidden) return;
     try {
       const controller = new AbortController();
@@ -185,12 +184,11 @@ loadJson('shows.json').then(data => {
         if (!response.ok) throw new Error('Stats unavailable');
         data = await response.json();
       } finally { clearTimeout(timeout); }
-      if (typeof data?.live !== 'boolean' || !Number.isSafeInteger(data.listeners) || data.listeners < 0) throw new Error('Invalid public stats');
-      if (!data.live) { badge.textContent = 'پخش زنده غیرفعال است'; return; }
-      badge.textContent = new Intl.NumberFormat('fa-IR').format(data.listeners) + ' شنونده آنلاین';
-    } catch { badge.textContent = 'آمار شنوندگان در دسترس نیست'; }
+      if (typeof data?.live !== 'boolean') throw new Error('Invalid live status');
+      badge.textContent = data.live ? 'رادیو زنده' : 'پخش زنده غیرفعال است';
+    } catch { badge.textContent = 'رادیو'; }
   }
-  void refreshListeners();
-  setInterval(() => { void refreshListeners(); }, 45000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) void refreshListeners(); });
+  void refreshAvailability();
+  setInterval(() => { void refreshAvailability(); }, 45000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) void refreshAvailability(); });
 })();

@@ -133,14 +133,13 @@
       setText('serverBadge',localPlaying?'● صدا در حال پخش است':'آمار پخش در دسترس نیست');
       $('serverBadge').className='live-pill '+(localPlaying?'is-on':'');
       setText('stationState',localPlaying?'پخش در دستگاه':'نامشخص');
-      setText('listenerCount','نامشخص');setText('liveDuration','--:--:--');
+      setText('liveDuration','--:--:--');
       setText('serverHint',localPlaying?'صدا روی دستگاه شما برقرار است؛ آمار سرور تأیید نشده است.':'آمار سرور دریافت نشد؛ این به معنی خاموش بودن رادیو نیست.');
       return;
     }
     setText('serverBadge',stats.live?'● پخش زنده فعال':'پخش زنده فعال نیست');
     $('serverBadge').className='live-pill '+(stats.live?'is-on':'is-off');
     setText('stationState',stats.live?'زنده':'خارج از پخش');
-    setText('listenerCount',fa(stats.live?stats.listeners:0));
     setText('liveDuration',stats.live&&state.lastStatsStarted?fmtDuration((Date.now()-state.lastStatsStarted)/1000):stats.live?'--:--:--':'00:00:00');
     setText('serverHint',stats.live?'وضعیت از سرور رادیو دریافت شده است.':'در حال حاضر سرور هیچ پخش فعالی گزارش نمی‌کند.');
   }
