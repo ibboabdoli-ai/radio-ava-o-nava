@@ -354,14 +354,28 @@ function albumCards(items){
     return card;
   }),'category-grid');
 }
-function renderDiscover(){
+let recentTracks, recentRequest, directoryObserver, catalogRequest, recentFailed=false;
+function recentSections(){
+  if(recentFailed){
+    const retry=node('button','بارگذاری دوبارهٔ تازه‌ها','button');
+    retry.addEventListener('click',()=>{
+      recentFailed=false;
+      recentRequest=null;
+      loadRecent();
+    },{once:true});
+    return [section('تازه‌های آرشیو',retry)];
+  }
   const sections=[];
   const now=Date.now();
   const dayAgo=now-24*60*60*1000;
-  const latest=tracks.filter(track=>track.addedAt>=dayAgo&&track.addedAt<=now&&
+  const latest=(recentTracks||[]).filter(track=>track.addedAt>=dayAgo&&track.addedAt<=now&&
     artistOf(track)!=='هنرمند نامشخص'&&genreOf(track)!=='آزمایشی').slice(0,6);
   if(latest.length)sections.push(section('تازه‌های آرشیو',
     listOf(latest.map(track=>trackButton(track,item=>play('تازه‌های آرشیو',latest,item))),'track-grid')));
+  return sections;
+}
+function renderDiscover(){
+  const sections=recentSections();
   const featured=[...artists].sort((a,b)=>
     Number(portraitFiles.has(b[0]))-Number(portraitFiles.has(a[0])) ||
     b[1].songs.length-a[1].songs.length || collator.compare(a[1].name,b[1].name)).slice(0,6);
@@ -433,8 +447,45 @@ function renderSearch(terms){
   if(!result.length)status.textContent='آهنگی با این جست‌وجو پیدا نشد.';
   return result;
 }
+function loadDirectory(){
+  if(loaded || catalogRequest)return;
+  directoryObserver?.disconnect();
+  catalogRequest=load().catch(()=>{
+    catalogRequest=null;
+    status.textContent='بقیهٔ آرشیو باز نشد.';
+    const retry=node('button','تلاش دوباره','button');
+    retry.addEventListener('click',loadDirectory,{once:true});
+    status.append(' ',retry);
+  });
+}
+function loadRecent(){
+  if(recentRequest)return;
+  recentRequest=fetch(libraryApi+'/api/library/recent',{signal:AbortSignal.timeout?.(8000)})
+    .then(async response=>{
+      if(!response.ok)throw Error('Recent tracks unavailable');
+      const data=await response.json();
+      if(!Array.isArray(data.tracks))throw Error('Invalid feed');
+      recentTracks=data.tracks;
+    }).catch(()=>{recentTracks=[];recentFailed=true;})
+    .finally(()=>{if(view.page==='discover')render();});
+}
 function render(){
-  if(!loaded)return;
+  directoryObserver?.disconnect();
+  if(view.page==='discover')loadRecent();
+  if(!loaded){
+    if(view.page!=='discover'){results.replaceChildren();loadDirectory();return;}
+    if(!recentTracks)return;
+    const sections=recentSections();
+    const marker=node('div','');
+    results.replaceChildren(...sections,marker);
+    status.textContent='';
+    if(recentFailed || !sections.length || !('IntersectionObserver' in window)){loadDirectory();return;}
+    directoryObserver=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting))loadDirectory();
+    });
+    directoryObserver.observe(marker);
+    return;
+  }
   const terms=termsOf(query.value);
   status.textContent='';
   let content;
@@ -621,7 +672,7 @@ query.addEventListener('input',()=>{
 });
 document.addEventListener('click',event=>{
   const item=event.target.closest('a[href]');
-  if(!loaded||!item||event.button||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.defaultPrevented)return;
+  if(!item||event.button||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.defaultPrevented)return;
   const url=new URL(item.href);
   if(url.origin!==location.origin||url.pathname!==archivePath||url.hash)return;
   event.preventDefault();
@@ -642,12 +693,7 @@ addEventListener('storage',event=>{
 });
 
 async function load(){
-  const imageData=fetch('./club-artist-portraits.json?v=2').then(response=>response.ok?response.json():{}).catch(()=>({}));
-  const [response,portraits]=await Promise.all([fetch(libraryApi+'/api/library/tracks'),imageData]);
-  for(const [name,value] of Object.entries(portraits)){
-    const key=artistKey(name);
-    if(!portraitFiles.has(key)||name===artistName(name))portraitFiles.set(key,Array.isArray(value)?value:[value]);
-  }
+  const [response]=await Promise.all([fetch(libraryApi+'/api/library/tracks'),portraitsReady]);
   if(!response.ok)throw new Error('Archive unavailable');
   const {tracks:items}=await response.json();
   // The audio index resolves duplicate recordings before they enter the public catalog.
@@ -688,5 +734,13 @@ async function load(){
   loaded=true;
   setView({restoreQuery:true});
 }
+const portraitsReady=fetch('./club-artist-portraits.json?v=2')
+  .then(response=>response.ok?response.json():{})
+  .then(portraits=>{
+    for(const [name,value] of Object.entries(portraits)){
+      const key=artistKey(name);
+      if(!portraitFiles.has(key)||name===artistName(name))portraitFiles.set(key,Array.isArray(value)?value:[value]);
+    }
+    if(!loaded&&recentTracks&&view.page==='discover')render();
+  }).catch(()=>{});
 setView({restoreQuery:true});
-load().catch(()=>{status.textContent='آرشیو باز نشد. صفحه را دوباره بارگذاری کن.';});
